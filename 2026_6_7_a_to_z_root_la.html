@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 가오슝·컨딩·타이난 6박 7일 A-to-Z 인터랙티브 플래너 (Root & LA 에디션)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@500;700&display=swap');
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #FAF8F5;
+      color: #292524;
+      overflow-x: hidden;
+    }
+    .font-tc {
+      font-family: 'Noto Sans TC', 'Noto Sans KR', sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 290px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+    }
+    .tab-active {
+      background-color: #0F766E;
+      color: #FFFFFF;
+      border-color: #0F766E;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #57534E;
+      border-color: #E7E5E4;
+    }
+    .tab-inactive:hover {
+      background-color: #F5F5F4;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-stone-900/95 text-white text-xs sm:text-sm font-semibold shadow-lg backdrop-blur transition">
+    알림 메시지
+  </div>
+
+  <!-- Character Selection Welcome Modal -->
+  <div id="character-modal" class="fixed inset-0 z-50 hidden bg-stone-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-stone-200 max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5">
+      <div class="text-center space-y-1.5">
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">🇹🇼 2026.12.03 – 12.09 남대만 여행 메이트</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900">누구로 접속할까요? (여행 메이트 선택)</h2>
+        <p class="text-xs sm:text-sm text-stone-600">캐릭터를 선택하면 각 장소·일정·기념품에 <strong>하트(찜)</strong>를 눌러 서로의 취향을 바로 비교할 수 있어요!</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <button type="button" onclick="selectCharacter('Root')" class="group text-left rounded-2xl border-2 border-teal-600 bg-teal-50/40 hover:bg-teal-50 p-4 transition space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-teal-700 text-white text-sm font-extrabold">🌿 Root</span>
+            <span class="text-xs font-bold text-teal-700 group-hover:translate-x-0.5 transition">선택하기 →</span>
+          </div>
+          <div class="text-sm font-bold text-stone-900">로컬 미식 · 전동스쿠터 · 숨은 명소 탐험가</div>
+          <p class="text-xs text-stone-600 leading-relaxed">현지인 노포 우육면, 해안 절벽 스쿠터 라이딩, 야시장 먹거리 정복을 좋아하는 탐험가 모드</p>
+        </button>
+
+        <button type="button" onclick="selectCharacter('LA')" class="group text-left rounded-2xl border-2 border-amber-500 bg-amber-50/40 hover:bg-amber-50 p-4 transition space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-sm font-extrabold">☀️ LA</span>
+            <span class="text-xs font-bold text-amber-700 group-hover:translate-x-0.5 transition">선택하기 →</span>
+          </div>
+          <div class="text-sm font-bold text-stone-900">감성 카페 · 인생샷 · 호캉스 · 야시장 마스터</div>
+          <p class="text-xs text-stone-600 leading-relaxed">스페셜티 카페, 홍등 골목 인생샷, 샤토 리조트 온수풀 힐링, 기념품 쇼핑을 사랑하는 감성 모드</p>
+        </button>
+      </div>
+
+      <div class="text-center text-[11px] text-stone-400">
+        상단 바에서 언제든지 Root ↔ LA 전환 및 카카오톡 찜 코드 동기화가 가능합니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Comparison & KakaoTalk Sync Modal -->
+  <div id="wishlist-modal" class="fixed inset-0 z-50 hidden bg-stone-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-stone-200 max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-stone-900">❤️ Root & LA 취향 찜 비교 & 카톡 동기화</h3>
+          <p class="text-xs text-stone-500">둘 다 찜한 <strong>🔥 만장일치 PICK</strong>부터 각자 가고 싶은 곳까지 한눈에 확인하세요.</p>
+        </div>
+        <button type="button" onclick="closeWishlistModal()" class="px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100">✕ 닫기</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Sync Box -->
+        <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-amber-950">💬 카카오톡 공유용 찜 코드 동기화 (서로 다른 폰일 때)</span>
+            <button type="button" onclick="copySyncCode(this)" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+              📋 내 찜 코드 복사해서 카톡 보내기
+            </button>
+          </div>
+          <p class="text-[11px] text-amber-900 leading-relaxed">
+            각자 폰에서 하트를 누른 뒤 <strong>[내 찜 코드 복사]</strong>로 카톡에 보내고, 상대방이 보낸 코드를 아래에 붙여넣고 <strong>[합치기]</strong>를 누르면 둘의 찜 목록이 하나로 합쳐집니다!
+          </p>
+          <div class="flex gap-2">
+            <input id="sync-code-input" type="text" placeholder="상대방이 카톡으로 보낸 찜 코드(RLSYNC:...)를 여기에 붙여넣으세요" class="flex-1 px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs focus:outline-none focus:border-teal-600" />
+            <button type="button" onclick="importSyncCode()" class="px-3.5 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shrink-0 transition">
+              🔄 합치기
+            </button>
+          </div>
+        </div>
+
+        <div id="wishlist-comparison-body" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day Place Swap Modal -->
+  <div id="swap-modal" class="fixed inset-0 z-50 hidden bg-stone-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-stone-200 max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+        <div>
+          <span id="swap-modal-day-badge" class="px-2 py-0.5 rounded bg-teal-700 text-white text-[11px] font-bold">일차 선택</span>
+          <h3 id="swap-modal-title" class="text-base sm:text-lg font-extrabold text-stone-900 mt-1">🔄 이 날짜의 장소 · 코스 바꾸기</h3>
+        </div>
+        <button type="button" onclick="closeSwapModal()" class="px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100">✕ 닫기</button>
+      </div>
+      <div id="swap-modal-body" class="p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Large Phrase Display Modal (For Taxi / Vendors) -->
+  <div id="phrase-fullscreen-modal" class="fixed inset-0 z-50 hidden bg-stone-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhraseModal()">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 text-center space-y-4 shadow-2xl border-2 border-teal-600" onclick="event.stopPropagation()">
+      <span id="phrase-modal-cat" class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">카테고리</span>
+      <p id="phrase-modal-ko" class="text-sm sm:text-base font-bold text-stone-600">한국어 뜻</p>
+      <div id="phrase-modal-tc" class="font-tc text-3xl sm:text-5xl font-bold text-stone-900 leading-snug py-4 px-3 rounded-2xl bg-amber-50/70 border border-amber-200 break-keep">
+        繁體中文
+      </div>
+      <p id="phrase-modal-pron" class="text-sm font-semibold text-teal-800">발음</p>
+      <div class="flex justify-center gap-2 pt-2">
+        <button type="button" id="phrase-modal-speak-btn" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition">
+          🔊 대만 원어민 발음 듣기
+        </button>
+        <button type="button" onclick="closePhraseModal()" class="px-4 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs sm:text-sm font-bold transition">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xl sm:text-2xl" aria-hidden="true">🇹🇼</span>
+          <div>
+            <h1 class="text-sm sm:text-base font-extrabold text-stone-900 leading-tight">2026 가오슝·컨딩·타이난 6박 7일 플래너</h1>
+            <p class="text-[11px] text-stone-500">2026.12.03(목) – 12.09(수) · Root & LA 에디션</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openCharacterModal()" id="active-user-pill" class="px-3 py-1.5 rounded-full text-xs font-extrabold border transition flex items-center gap-1.5 shadow-sm">
+            🌿 현재 접속: Root (전환)
+          </button>
+          <button type="button" onclick="openWishlistModal()" class="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 text-xs font-extrabold transition flex items-center gap-1 shadow-sm">
+            ❤️ 찜 비교 <span id="header-match-count" class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px]">0</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 text-xs font-semibold overflow-x-auto no-scrollbar py-0.5">
+        <a href="#hotels-section" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-teal-600 hover:text-teal-700 whitespace-nowrap transition">🏨 숙소 3곳</a>
+        <a href="#checklist-section" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-teal-600 hover:text-teal-700 whitespace-nowrap transition">1. 체크리스트</a>
+        <a href="#spots-section" class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-300 text-teal-800 font-bold hover:bg-teal-100 whitespace-nowrap transition">2. 스팟·인스타·평점</a>
+        <a href="#guide-section" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-teal-600 hover:text-teal-700 whitespace-nowrap transition">3. 컨딩버스·환전</a>
+        <a href="#apps-section" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-teal-600 hover:text-teal-700 whitespace-nowrap transition">4. 필수 앱</a>
+        <a href="#itinerary-section" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-900 font-bold hover:bg-amber-100 whitespace-nowrap transition">5. 6박7일·장소바꾸기</a>
+        <a href="#phrases-section" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-teal-600 hover:text-teal-700 whitespace-nowrap transition">6. 대만 회화</a>
+        <a href="#budget-section" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-teal-600 hover:text-teal-700 whitespace-nowrap transition">7. 예산·1/N정산</a>
+        <a href="#souvenir-section" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-teal-600 hover:text-teal-700 whitespace-nowrap transition">8. 기념품·쇼핑</a>
+        <a href="#questions-section" class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-teal-600 hover:text-teal-700 whitespace-nowrap transition">9. 5문답</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-9">
+
+    <!-- HERO SECTION -->
+    <section class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">🚌 광주 06:40 고속버스 출발</span>
+            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200">✈️ 14:05 김해 출발 (7C6255)</span>
+            <span id="hero-character-greeting" class="px-3 py-1 rounded-full bg-stone-100 text-stone-800 text-xs font-bold">🌿 Root님 환영합니다!</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">Root & LA의 남대만 6박 7일 A-to-Z 실전 플래너</h2>
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+            항공권과 숙소 3곳 동선이 완벽히 세팅되어 있습니다. <strong>Root와 LA 각자 캐릭터로 접속해 가고 싶은 곳에 하트(❤️/🧡)를 누르고</strong>, 실시간 인스타그램 태그, 장소 바꾸기, 대만 필수 회화, 1/N 정산 가계부, 기념품 쇼핑 리스트까지 한 번에 활용하세요!
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="openWishlistModal()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+              🔥 Root & LA 만장일치 찜 비교하기
+            </button>
+            <a href="#itinerary-section" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs sm:text-sm font-bold transition">
+              🔄 6박 7일 일정표 · 장소 바꾸기
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 rounded-xl border border-stone-200 p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-500">오늘 밤 출국 준비 현황</span>
+              <span id="checklist-percent" class="text-sm font-extrabold text-teal-700">0% 완료</span>
+            </div>
+            <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+              <div id="checklist-progress-bar" class="h-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="checklist-status-text" class="text-xs text-stone-500 mt-2">아래 체크리스트 6개 항목을 클릭해 출발 준비를 완료하세요.</p>
+          </div>
+          <div class="border-t border-stone-200 pt-3 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-stone-500">입국 편명 (12/3 목)</span>
+              <span class="font-mono font-bold text-stone-800">7C6255 (14:05 → 16:05)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stone-500">출국 편명 (12/9 수)</span>
+              <span class="font-mono font-bold text-stone-800">7C6256 (17:05 → 20:35)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stone-500">컨딩 주력 버스</span>
+              <span class="font-bold text-teal-700">9189번 급행 (30분 간격)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPANDED 3-HOTEL 1-CLICK COPY CARDS -->
+    <section id="hotels-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">ACCOMMODATION MASTER CARDS</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">🏨 숙소 3곳 상세 주소 · 체크인 정보 원클릭 복사 카드</h2>
+          <p class="text-sm text-stone-600 mt-1 leading-relaxed">
+            온라인 입국신고서(TWAC) 입력용 <strong>영문 주소</strong>, 현지 택시 기사님께 보여드리거나 복붙할 <strong>번체자 중문 주소</strong>, 체크인·체크아웃 시간을 원클릭으로 바로 복사할 수 있습니다.
+          </p>
+        </div>
+
+        <div id="hotels-cards-container" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 01: CHECKLIST -->
+    <section id="checklist-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">STEP 01 · TONIGHT'S ACTION PLAN</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">출발 전 오늘 밤 필수 마무리 체크리스트 (6항목)</h2>
+          <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+            내일 새벽 06:40 광주 고속버스 탑승 전까지 끝내야 할 핵심 준비 항목입니다. 온라인 입국신고서(TWAC) 작성용 항공편명과 첫 숙소 영문 주소도 원클릭 복사하세요.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 items-center justify-between">
+          <div class="text-xs sm:text-sm text-amber-950">
+            <span class="font-bold">📋 입국신고서(TWAC) 빠른 복사용:</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyText('9F.-1, No. 74, Qixian 2nd Rd., Xinxing Dist., Kaohsiung City 800051, Taiwan', '이팅 호텔 영문 주소')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold text-amber-900 hover:bg-amber-100 transition">
+              🏨 이팅 호텔 영문주소 복사
+            </button>
+            <button type="button" onclick="copyText('7C6255', '입국편 7C6255')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold text-amber-900 hover:bg-amber-100 transition">
+              🛫 입국편 7C6255 복사
+            </button>
+            <button type="button" onclick="copyText('7C6256', '출국편 7C6256')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold text-amber-900 hover:bg-amber-100 transition">
+              🛬 출국편 7C6256 복사
+            </button>
+          </div>
+        </div>
+
+        <div id="checklist-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- STEP 02: DESTINATION GALLERY, INSTAGRAM LIVE LAUNCHER & REVIEWS -->
+    <section id="spots-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">STEP 02 · SPOTS, REAL-TIME INSTAGRAM & REVIEWS</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">여행지·맛집·대체 후보 18선 & 실시간 인스타그램·평점·후기</h2>
+            <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+              핵심 스팟 10곳과 <strong>장소 바꾸기용 대체 후보 8곳</strong>을 모두 모았습니다. <strong>Root ❤️ / LA 🧡</strong> 버튼을 눌러 각자 가고 싶은 곳을 찜해보세요!
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" onclick="filterSpots('all')" id="spot-filter-all" class="tab-active px-3 py-1.5 rounded-full border text-xs font-semibold transition">전체 18곳</button>
+            <button type="button" onclick="filterSpots('kaohsiung')" id="spot-filter-kaohsiung" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">가오슝 명소</button>
+            <button type="button" onclick="filterSpots('kenting')" id="spot-filter-kenting" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">컨딩 해안·투어</button>
+            <button type="button" onclick="filterSpots('tainan')" id="spot-filter-tainan" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">타이난 감성</button>
+            <button type="button" onclick="filterSpots('food')" id="spot-filter-food" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">맛집·야시장</button>
+            <button type="button" onclick="filterSpots('alt')" id="spot-filter-alt" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">✨ 대체 후보 8곳</button>
+          </div>
+        </div>
+
+        <!-- Real-Time Instagram Local Tag Launcher Bar -->
+        <div class="rounded-2xl bg-gradient-to-r from-rose-50 via-amber-50 to-teal-50 border border-rose-200/80 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">📷 실시간 인스타그램 현지 피드</span>
+              <span class="text-xs font-bold text-stone-800">대만 번체자 현지 해시태그 원클릭 탐색</span>
+            </div>
+            <span class="text-[11px] text-stone-500">※ 인스타그램 보안 정책상 외부 웹 직접 임베딩 대신 공식 실시간 태그 피드로 즉시 연결됩니다.</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <a href="https://www.instagram.com/explore/tags/高雄/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-rose-200 text-xs font-bold text-stone-800 transition">#高雄 (가오슝)</a>
+            <a href="https://www.instagram.com/explore/tags/高雄景點/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-rose-200 text-xs font-bold text-stone-800 transition">#高雄景點 (가오슝 명소)</a>
+            <a href="https://www.instagram.com/explore/tags/高雄美食/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-rose-200 text-xs font-bold text-stone-800 transition">#高雄美食 (가오슝 맛집)</a>
+            <a href="https://www.instagram.com/explore/tags/駁二藝術特區/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-rose-200 text-xs font-bold text-stone-800 transition">#駁二藝術特區 (보얼예술특구)</a>
+            <a href="https://www.instagram.com/explore/tags/墾丁/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white hover:bg-teal-50 border border-teal-200 text-xs font-bold text-stone-800 transition">#墾丁 (컨딩)</a>
+            <a href="https://www.instagram.com/explore/tags/墾丁景點/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white hover:bg-teal-50 border border-teal-200 text-xs font-bold text-stone-800 transition">#墾丁景點 (컨딩 명소)</a>
+            <a href="https://www.instagram.com/explore/tags/台南/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 border border-amber-200 text-xs font-bold text-stone-800 transition">#台南 (타이난)</a>
+            <a href="https://www.instagram.com/explore/tags/台南美食/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 border border-amber-200 text-xs font-bold text-stone-800 transition">#台南美食 (타이난 맛집)</a>
+            <a href="https://www.instagram.com/explore/tags/神農街/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 border border-amber-200 text-xs font-bold text-stone-800 transition">#神農街 (신눙지에)</a>
+          </div>
+        </div>
+
+        <div id="spots-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- STEP 03: PRACTICAL FIELD GUIDE -->
+    <section id="guide-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">STEP 03 · PRACTICAL FIELD GUIDE</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">컨딩 왕복 버스·현지 교통, 환전·ATM 및 스쿠터 가이드</h2>
+          <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+            <strong>가오슝↔컨딩 왕복 버스(9189·9188번) 배차시간</strong>, 컨딩 현지 이동 수단, 공항/편의점 ATM 수수료 방어법, 12월 기온과 전동 스쿠터 규정을 한눈에 확인하세요.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+          <button type="button" onclick="switchGuideTab('transport')" id="guide-tab-transport" class="tab-active px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">
+            🚌 컨딩 왕복 버스 배차 & 현지 교통
+          </button>
+          <button type="button" onclick="switchGuideTab('finance')" id="guide-tab-finance" class="tab-inactive px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">
+            💳 카드 & ATM 수수료 시뮬레이터
+          </button>
+          <button type="button" onclick="switchGuideTab('kenting')" id="guide-tab-kenting" class="tab-inactive px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">
+            🛵 컨딩 스쿠터 법규 & 12월 날씨
+          </button>
+        </div>
+
+        <!-- Tab 1: Transport -->
+        <div id="guide-panel-transport" class="space-y-6">
+          <div class="bg-teal-50/60 border border-teal-200 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-700 text-white text-[11px] font-bold">핵심 교통 브리핑</span>
+                <h3 class="text-base sm:text-lg font-bold text-stone-900 mt-1">가오슝 ↔ 컨딩 오고 가는 버스 노선 및 배차시간</h3>
+              </div>
+              <div class="inline-flex rounded-lg border border-teal-300 bg-white p-0.5 text-xs">
+                <button type="button" onclick="switchBusDir('to_kenting')" id="bus-dir-to" class="px-3 py-1.5 rounded-md font-bold bg-teal-700 text-white transition">12/5(토) 가오슝 → 컨딩</button>
+                <button type="button" onclick="switchBusDir('to_kaohsiung')" id="bus-dir-from" class="px-3 py-1.5 rounded-md font-semibold text-stone-700 transition">12/7(월) 컨딩 → 가오슝</button>
+              </div>
+            </div>
+            <div id="bus-direction-detail" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          </div>
+
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-stone-900">🌴 컨딩 현지 시내 이동 수단 3가지 비교</h3>
+              <p class="text-xs text-stone-600 mt-0.5">샤토 비치 리조트 앞 컨딩 스트리트를 축으로 동쪽(어롼비·룽판공원)과 서쪽(허우비후·헝춘)으로 나뉩니다.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+              <div class="bg-white p-4 rounded-xl border border-teal-300 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-teal-800">1. 전동 스쿠터 (4일차 추천)</span>
+                  <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">자유도 최고</span>
+                </div>
+                <p class="text-xs text-stone-600 leading-relaxed">
+                  면허 불필요(국제면허 A도장 없을 시 필수). 09:00~19:00 대여 <strong>NT$600~800/대</strong>. 룽판공원·어롼비 등대·허우비후 어항까지 자유롭게 정차 가능.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-stone-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-stone-900">2. 컨딩 셔틀버스 (101·102번)</span>
+                  <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-[11px] font-bold">배차 30~60분</span>
+                </div>
+                <p class="text-xs text-stone-600 leading-relaxed">
+                  <strong>오렌지라인(101번)</strong>은 헝춘↔컨딩↔어롼비 동부 노선, <strong>블루라인(102번)</strong>은 헝춘↔허우비후 서부 노선 운행. 이지카드/아이패스 태그 가능.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-stone-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-stone-900">3. 로컬 택시 / 반일 투어</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">우천·야간 대안</span>
+                </div>
+                <p class="text-xs text-stone-600 leading-relaxed">
+                  컨딩은 우버 호출이 거의 잡히지 않습니다. 비가 오거나 밤에 헝춘 고성으로 이동할 땐 <strong>샤토 리조트 프런트에 택시 호출</strong>을 요청하세요.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 bg-stone-50 rounded-xl border border-stone-200 p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-bold text-stone-900">전체 주요 구간 소요 시간 & 요금 비교</h3>
+                  <p class="text-xs text-stone-500">버튼을 눌러 시간(분)과 편도 요금(NT$)을 비교하세요.</p>
+                </div>
+                <div class="inline-flex rounded-lg border border-stone-300 bg-white p-0.5 text-xs">
+                  <button type="button" onclick="updateTransportChart('time')" id="chart-mode-time" class="px-2.5 py-1 rounded-md font-semibold bg-teal-700 text-white">소요 시간(분)</button>
+                  <button type="button" onclick="updateTransportChart('cost')" id="chart-mode-cost" class="px-2.5 py-1 rounded-md font-semibold text-stone-600">편도 요금(NT$)</button>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="transportChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-3.5">
+              <div class="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-teal-700">공항 도착 → 첫 숙소(이팅 호텔)</span>
+                  <span class="text-xs font-mono bg-stone-100 px-2 py-0.5 rounded">약 15분 · NT$30</span>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  공항 6번 출구 직결 <strong>KMRT 가오슝 국제공항역</strong>에서 교통카드(이지카드/아이패스 구매가 NT$100~120 + 초기 NT$500~700 충전 권장)를 태그하고 레드라인 탑승 후 환승 없이 <strong>메이리다오역</strong> 하차(도보 약 550m).
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-stone-200 bg-white space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-amber-700">가오슝 메인역 ↔ 타이난 (12/8 추천)</span>
+                  <span class="text-xs font-mono bg-amber-50 text-amber-900 px-2 py-0.5 rounded">자강호 약 30분</span>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  피시 호텔 바로 앞 가오슝역에서 일반기차(TRA) <strong>자강호</strong> 탑승 시 약 30분 만에 타이난 도심 도착(구간열차는 약 1시간, 배차 10~15분 간격). 이지카드 소지 시 YouBike 연계도 편리합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Finance -->
+        <div id="guide-panel-finance" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-stone-900">하나 트래블로그 vs 트래블월렛 대만 실전 비교</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">트래블로그 압승</span>
+              </div>
+              <p class="text-xs text-stone-600">
+                대만은 야시장·로컬 식당·교통카드 충전 등 현금 비중이 높습니다. TWD 환전 무료와 월 $10,000 ATM 무료 한도를 제공하는 <strong>하나 트래블로그</strong>를 주력으로 사용하세요.
+              </p>
+              <div class="overflow-x-auto rounded-xl border border-stone-200">
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <thead class="bg-stone-100 text-stone-700 font-semibold border-b border-stone-200">
+                    <tr>
+                      <th class="p-3">비교 항목</th>
+                      <th class="p-3 text-teal-800 bg-teal-50/60">하나 트래블로그 (추천)</th>
+                      <th class="p-3">트래블월렛</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-200 bg-white">
+                    <tr>
+                      <td class="p-3 font-medium text-stone-700">TWD 환전 수수료</td>
+                      <td class="p-3 font-bold text-teal-700 bg-teal-50/30">무료 (2026.12.31까지)</td>
+                      <td class="p-3 text-stone-600">0.5 ~ 2.5% 부과</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium text-stone-700">ATM 인출 수수료</td>
+                      <td class="p-3 font-bold text-teal-700 bg-teal-50/30">무료 (일 $6천 / 월 $1만)</td>
+                      <td class="p-3 text-stone-600">월 $500 초과 시 2%</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium text-stone-700">수수료 면제 은행</td>
+                      <td class="p-3 text-stone-800 bg-teal-50/30">메가·푸본·대만·국태세화</td>
+                      <td class="p-3 text-stone-600">동일 (비제휴 기기 주의)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium text-stone-700">원화 재환전</td>
+                      <td class="p-3 text-stone-700 bg-teal-50/30">약 1% (소액씩 인출 권장)</td>
+                      <td class="p-3 text-stone-600">수수료 없음</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-stone-50 rounded-xl border border-stone-200 p-4 sm:p-5 space-y-4">
+              <div>
+                <h3 class="text-base font-bold text-stone-900">🏧 현지 ATM 실전 조작 가이드</h3>
+                <p class="text-xs text-stone-500 mt-0.5">위치별 추천 은행을 선택하면 수수료 폭탄을 피하는 버튼 순서를 보여줍니다.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="selectAtmType('airport')" id="atm-btn-airport" class="px-3 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white transition">
+                  ✈️ 가오슝 공항 (푸본/메가)
+                </button>
+                <button type="button" onclick="selectAtmType('city')" id="atm-btn-city" class="px-3 py-2 rounded-lg text-xs font-bold bg-white border border-stone-300 text-stone-700 transition">
+                  🏪 시내·컨딩 (국태세화)
+                </button>
+              </div>
+              <div id="atm-guide-content" class="bg-white rounded-xl border border-stone-200 p-4 space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Weather & Scooter -->
+        <div id="guide-panel-kenting" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 bg-stone-50 rounded-xl border border-stone-200 p-4 sm:p-5 space-y-3">
+              <div>
+                <h3 class="text-base font-bold text-stone-900">12월 초 가오슝 vs 컨딩 기온 및 수온 비교</h3>
+                <p class="text-xs text-stone-500">낮 최고 23~25°C로 쾌적하나 컨딩은 겨울 바람이 강해 바람막이와 온수풀 활용이 핵심입니다.</p>
+              </div>
+              <div class="chart-container">
+                <canvas id="weatherChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="p-4 sm:p-5 rounded-xl border border-stone-200 bg-white space-y-3">
+                <h3 class="text-base font-bold text-stone-900">🛵 컨딩 스쿠터 대여 법규 자가진단</h3>
+                <p class="text-xs text-stone-600">현재 소지한 운전면허 조건을 눌러 대여 가능 차종과 주의사항을 확인하세요.</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="selectLicenseType('no_a')" id="lic-btn-no_a" class="px-3 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white transition">
+                    일반 1·2종 보통면허만 보유
+                  </button>
+                  <button type="button" onclick="selectLicenseType('has_a')" id="lic-btn-has_a" class="px-3 py-2 rounded-lg text-xs font-bold bg-white border border-stone-300 text-stone-700 transition">
+                    2종 소형 국제면허(A도장) 보유
+                  </button>
+                </div>
+                <div id="license-guide-box" class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-700 leading-relaxed"></div>
+              </div>
+
+              <div class="p-4 sm:p-5 rounded-xl border border-teal-200 bg-teal-50/50 space-y-2">
+                <h4 class="text-sm font-bold text-teal-900">🏊 샤토 비치 리조트 켄팅 온수풀 & 체크인 팁</h4>
+                <ul class="text-xs text-teal-950 space-y-1.5 list-disc pl-4">
+                  <li><strong>체크인 15:00 / 체크아웃 11:00:</strong> 컨딩 익스프레스 '컨딩(墾丁)' 또는 '컨딩 아치(墾丁牌樓)' 정류장 하차 후 도보 바로 인접.</li>
+                  <li><strong>온수 수영장 & 자쿠지 완비:</strong> 야외 수영장 3개, 온수 욕조 2개 및 <strong>온수 수영장(heated pool)</strong>이 있어 12월 바닷바람이 부는 오후에도 따뜻하게 물놀이가 가능합니다.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 04: MUST-HAVE APPS -->
+    <section id="apps-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">STEP 04 · MUST-HAVE MOBILE APPS</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">출발 전 오늘 밤 꼭 깔아두면 좋은 대만 여행 필수 앱 7선</h2>
+            <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+              대만 현지에서는 <strong>한국 번호 문자 인증이 필요한 앱(택시·자전거)</strong>이 있으므로, 반드시 한국에서 출발하기 전에 미리 설치하고 인증까지 마쳐두세요.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="filterApps('all')" id="app-filter-all" class="tab-active px-3 py-1.5 rounded-full border text-xs font-semibold transition">전체 7개</button>
+            <button type="button" onclick="filterApps('transit')" id="app-filter-transit" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">버스·기차·택시</button>
+            <button type="button" onclick="filterApps('util')" id="app-filter-util" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">지도·번역·환율</button>
+          </div>
+        </div>
+        <div id="apps-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 05: 6-NIGHT 7-DAY ITINERARY + PLACE SWAP FEATURE -->
+    <section id="itinerary-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">STEP 05 · DAY-BY-DAY PLAN & PLACE SWAPPER</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">6박 7일 일자별 일정표 & 🔄 장소/코스 바꾸기</h2>
+            <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+              각 일차 카드의 <strong>[🔄 장소/코스 바꾸기]</strong> 버튼을 누르면 그날 동선에 맞는 다른 후보 여행지로 즉시 교체할 수 있고, <strong>Root ❤️ / LA 🧡</strong> 찜도 가능합니다!
+            </p>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex flex-col gap-1.5 shrink-0">
+            <span class="text-[11px] font-bold text-amber-900">🔄 6일차 (12/8 화) 메인 테마 빠른 전환</span>
+            <div class="inline-flex rounded-lg bg-white border border-amber-300 p-0.5 text-xs">
+              <button type="button" onclick="setDay6Mode('tainan')" id="day6-btn-tainan" class="px-3 py-1.5 rounded-md font-bold bg-amber-600 text-white transition">
+                🚆 타이난 당일치기 (추천)
+              </button>
+              <button type="button" onclick="setDay6Mode('kaohsiung')" id="day6-btn-kaohsiung" class="px-3 py-1.5 rounded-md font-semibold text-stone-700 transition">
+                💆 가오슝 여유 휴식
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filterDays('all')" id="filter-all" class="tab-active px-3.5 py-1.5 rounded-full border text-xs font-semibold transition">전체 7일 보기</button>
+            <button type="button" onclick="filterDays('part1')" id="filter-part1" class="tab-inactive px-3.5 py-1.5 rounded-full border text-xs font-semibold transition">1~2일차 · 가오슝 시내/항구</button>
+            <button type="button" onclick="filterDays('part2')" id="filter-part2" class="tab-inactive px-3.5 py-1.5 rounded-full border text-xs font-semibold transition">3~5일차 · 컨딩 스쿠터/호캉스</button>
+            <button type="button" onclick="filterDays('part3')" id="filter-part3" class="tab-inactive px-3.5 py-1.5 rounded-full border text-xs font-semibold transition">6~7일차 · 타이난/귀국</button>
+          </div>
+          <button type="button" id="restore-all-swaps-btn" onclick="restoreAllSwaps()" class="hidden px-3 py-1.5 rounded-full bg-stone-800 text-white text-xs font-bold hover:bg-stone-700 transition">
+            ↺ 변경한 일정 모두 기본값 복원
+          </button>
+        </div>
+
+        <div id="itinerary-cards-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 06: ESSENTIAL TAIWAN (TRADITIONAL CHINESE) TRAVEL PHRASES -->
+    <section id="phrases-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">STEP 06 · ESSENTIAL TAIWAN MANDARIN</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">🗣️ 필수 대만(번체 중국어) 여행 회화 22선</h2>
+            <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+              고수 빼기(부야오 샹차이), 얼음/당도 조절, 택시 기사님 안내, 전동 스쿠터 대여까지! <strong>[🔊 발음 듣기]</strong>로 바로 들려주거나 <strong>[📱 큰 화면]</strong>을 눌러 현지인에게 보여주세요.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="filterPhrases('all')" id="phrase-filter-all" class="tab-active px-3 py-1.5 rounded-full border text-xs font-semibold transition">전체 22문장</button>
+            <button type="button" onclick="filterPhrases('food')" id="phrase-filter-food" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">🍜 식당·야시장·밀크티</button>
+            <button type="button" onclick="filterPhrases('transit')" id="phrase-filter-transit" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">🚕 교통·버스·택시</button>
+            <button type="button" onclick="filterPhrases('scooter')" id="phrase-filter-scooter" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">🛵 전동스쿠터·숙소</button>
+            <button type="button" onclick="filterPhrases('shop')" id="phrase-filter-shop" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">🛍️ 쇼핑·결제·긴급</button>
+          </div>
+        </div>
+
+        <div id="phrases-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- STEP 07: BUDGET & 1/N EXPENSE CALCULATOR -->
+    <section id="budget-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">STEP 07 · BUDGET & 1/N SPLIT CALCULATOR</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">💰 예산 · 가계부 계산기 (TWD ↔ KRW 환율 & 1/N 정산)</h2>
+            <p class="text-sm text-stone-600 mt-1 leading-relaxed">
+              실시간 환율 계산기와 <strong>Root & LA 공동 경비 1/N 정산기</strong>입니다. 누가 얼마를 결제했든 자동으로 차액을 계산해 최종 송금액을 알려줍니다.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-stone-50 border border-stone-200 px-3.5 py-2 rounded-xl">
+            <label for="exchange-rate-input" class="text-xs font-bold text-stone-700">기준 환율: 1 TWD =</label>
+            <input id="exchange-rate-input" type="number" step="0.1" value="43.5" oninput="updateExchangeRate(this.value)" class="w-20 px-2 py-1 rounded-lg border border-stone-300 bg-white text-right text-xs font-extrabold text-teal-800 focus:outline-none focus:border-teal-600" />
+            <span class="text-xs font-bold text-stone-700">KRW (원)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Bidirectional Currency Converter -->
+          <div class="lg:col-span-5 bg-teal-50/50 border border-teal-200 rounded-2xl p-4 sm:p-5 space-y-4">
+            <h3 class="text-base font-extrabold text-teal-950">💱 초간편 TWD ↔ KRW 양방향 환율 계산기</h3>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">대만 달러 (TWD / NT$)</label>
+                <input id="conv-twd" type="number" placeholder="예: 100" oninput="convertCurrency('twd')" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-300 bg-white text-base font-extrabold text-stone-900 focus:outline-none focus:border-teal-700" />
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setQuickTwd(50)" class="px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-bold text-teal-800 hover:bg-teal-100">+50</button>
+                <button type="button" onclick="setQuickTwd(100)" class="px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-bold text-teal-800 hover:bg-teal-100">+100</button>
+                <button type="button" onclick="setQuickTwd(500)" class="px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-bold text-teal-800 hover:bg-teal-100">+500</button>
+                <button type="button" onclick="setQuickTwd(1000)" class="px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-bold text-teal-800 hover:bg-teal-100">+1,000</button>
+                <button type="button" onclick="resetQuickTwd()" class="px-2.5 py-1 rounded-lg bg-stone-200 text-xs font-bold text-stone-700 hover:bg-stone-300">초기화</button>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">대한민국 원 (KRW / 원)</label>
+                <input id="conv-krw" type="number" placeholder="예: 4350" oninput="convertCurrency('krw')" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-base font-extrabold text-stone-900 focus:outline-none focus:border-teal-700" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Shared Expense Tracker & 1/N Settlement -->
+          <div class="lg:col-span-7 bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-stone-900">🧾 공동 가계부 & Root · LA 1/N 정산기</h3>
+              <button type="button" onclick="clearAllExpenses()" class="text-xs font-semibold text-stone-500 hover:text-rose-600">내역 비우기</button>
+            </div>
+
+            <!-- Quick Preset Expense Buttons -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="quickAddExpense('컨딩 9189 왕복 2인', 1200, 'TWD', 'Root', 'split')" class="px-2.5 py-1 rounded-full bg-white border border-stone-300 hover:border-teal-500 text-[11px] font-semibold text-stone-700">+ 컨딩 9189 왕복(NT$1,200)</button>
+              <button type="button" onclick="quickAddExpense('컨딩 전동스쿠터 2대', 1400, 'TWD', 'Root', 'split')" class="px-2.5 py-1 rounded-full bg-white border border-stone-300 hover:border-teal-500 text-[11px] font-semibold text-stone-700">+ 전동스쿠터 2대(NT$1,400)</button>
+              <button type="button" onclick="quickAddExpense('루이펑 야시장 먹거리', 650, 'TWD', 'LA', 'split')" class="px-2.5 py-1 rounded-full bg-white border border-stone-300 hover:border-amber-500 text-[11px] font-semibold text-stone-700">+ 야시장 먹거리(NT$650)</button>
+              <button type="button" onclick="quickAddExpense('감성 카페 & 밀크티', 380, 'TWD', 'LA', 'split')" class="px-2.5 py-1 rounded-full bg-white border border-stone-300 hover:border-amber-500 text-[11px] font-semibold text-stone-700">+ 카페·밀크티(NT$380)</button>
+            </div>
+
+            <!-- Add Expense Form -->
+            <form onsubmit="handleAddExpense(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2">
+              <input id="exp-title" type="text" required placeholder="지출 항목 (예: 항원우육면)" class="col-span-2 sm:col-span-4 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:border-teal-600" />
+              <input id="exp-amount" type="number" step="any" required placeholder="금액" class="col-span-1 sm:col-span-2 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold focus:outline-none focus:border-teal-600" />
+              <select id="exp-currency" class="col-span-1 sm:col-span-2 px-2 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold">
+                <option value="TWD">NT$ (TWD)</option>
+                <option value="KRW">원 (KRW)</option>
+              </select>
+              <select id="exp-payer" class="col-span-1 sm:col-span-2 px-2 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold">
+                <option value="Root">🌿 Root 결제</option>
+                <option value="LA">☀️ LA 결제</option>
+              </select>
+              <select id="exp-type" class="col-span-1 sm:col-span-2 px-2 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold">
+                <option value="split">1/N 반반</option>
+                <option value="personal">개인 지출</option>
+              </select>
+              <button type="submit" class="col-span-2 sm:col-span-12 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold transition">
+                + 지출 내역 추가하기
+              </button>
+            </form>
+
+            <!-- Settlement Summary Card -->
+            <div id="settlement-summary-box" class="rounded-xl bg-white border border-teal-300 p-3.5 space-y-2"></div>
+
+            <!-- Expense List -->
+            <div id="expense-list-container" class="max-h-56 overflow-y-auto space-y-1.5 pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 08: SOUVENIR & SHOPPING LIST -->
+    <section id="souvenir-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">STEP 08 · SOUVENIR & SHOPPING GUIDE</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">🛍️ 대만 기념품 · 쇼핑 리스트 (추천 브랜드 & 가오슝·타이난 구매처)</h2>
+            <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+              펑리수, 누가크래커, 대만 고산차·밀크티부터 까르푸 쇼핑 필수템까지! <strong>Root ❤️ / LA 🧡</strong> 찜 버튼으로 같이 살 품목을 고르고 구매 완료 체크도 해보세요.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="filterSouvenirs('all')" id="souv-filter-all" class="tab-active px-3 py-1.5 rounded-full border text-xs font-semibold transition">전체 12선</button>
+            <button type="button" onclick="filterSouvenirs('snack')" id="souv-filter-snack" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">🍍 펑리수·누가크래커</button>
+            <button type="button" onclick="filterSouvenirs('tea')" id="souv-filter-tea" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">🍵 대만 차·밀크티</button>
+            <button type="button" onclick="filterSouvenirs('mart')" id="souv-filter-mart" class="tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition">🛒 까르푸·드럭스토어</button>
+          </div>
+        </div>
+
+        <div id="souvenirs-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- STEP 09: COMPANION SYNC 5 QUESTIONS -->
+    <section id="questions-section" class="space-y-4 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">STEP 09 · COMPANION SYNC</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">출발 전 Root & LA가 확정해야 할 핵심 질문 5가지</h2>
+          <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+            현지 도착 후 불필요한 시행착오와 추가 비용을 줄이기 위해 오늘 밤 또는 내일 아침 고속버스 안에서 아래 5가지 항목을 확정해 보세요.
+          </p>
+        </div>
+
+        <div id="questions-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <div>2026.12.03 – 12.09 가오슝·컨딩·타이난 6박 7일 인터랙티브 여행 플래너 (Root & LA 에디션)</div>
+      <div class="flex items-center gap-3">
+        <span>안전하고 즐거운 대만 여행 되세요! 🇹🇼✈️</span>
+        <button type="button" onclick="resetAllAppData()" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-rose-100 text-stone-600 hover:text-rose-700 border border-stone-200 font-semibold transition">
+          🗑️ Reset All Data
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'taiwan_planner_root_la_v2';
+
+    const hotelsData = [
+      {
+        id: 'h1',
+        dates: '12/3(목) – 12/5(토) · 2박',
+        name: '이팅 호텔 (E-Ting Hotel / 倚庭商旅)',
+        rating: '구글 ★4.1',
+        checkin: '체크인 15:00 / 체크아웃 12:00',
+        note: '메이리다오역 도보 550m · 건물 9층 일부 호실 운영(실물 열쇠 사용, 도착 예정 시간 사전 메시지 권장)',
+        enAddr: '9F.-1, No. 74, Qixian 2nd Rd., Xinxing Dist., Kaohsiung City 800051, Taiwan',
+        tcAddr: '高雄市新興區七賢二路74號9樓之1',
+        checkinInfo: 'E-Ting Hotel (倚庭商旅) | Check-in: 2026-12-03 (15:00) | Check-out: 2026-12-05 (12:00) | 9F.-1, No. 74, Qixian 2nd Rd., Xinxing Dist., Kaohsiung'
+      },
+      {
+        id: 'h2',
+        dates: '12/5(토) – 12/7(월) · 2박',
+        name: '샤토 비치 리조트 켄팅 (Chateau Beach Resort / 墾丁夏都沙灘酒店)',
+        rating: '구글 ★4.3',
+        checkin: '체크인 15:00 / 체크아웃 11:00',
+        note: '전용 다완 해변 & 온수 수영장·자쿠지 완비 · 9189번 컨딩 아치(墾丁牌樓) 또는 컨딩(墾丁) 정류장 하차 도보 2분',
+        enAddr: 'No. 451, Kending Rd., Hengchun Township, Pingtung County 946, Taiwan',
+        tcAddr: '屏東縣恆春鎮墾丁路451號',
+        checkinInfo: 'Chateau Beach Resort Kenting (墾丁夏都沙灘酒店) | Check-in: 2026-12-05 (15:00) | Check-out: 2026-12-07 (11:00) | No. 451, Kending Rd., Hengchun'
+      },
+      {
+        id: 'h3',
+        dates: '12/7(월) – 12/9(수) · 2박',
+        name: '피시 호텔 가오슝 (Fish Hotel Kaohsiung / 鮪魚家族飯店高雄館)',
+        rating: '구글 ★4.2',
+        checkin: '체크인 15:00 / 체크아웃 11:00',
+        note: '가오슝 메인역 도보 280m · 6일차 타이난 기차 이동 및 마지막 날 체크아웃 후 짐 보관 동선 최적',
+        enAddr: 'No. 214, Jianguo 3rd Rd., Sanmin Dist., Kaohsiung City 807, Taiwan',
+        tcAddr: '高雄市三民區建國三路214號',
+        checkinInfo: 'Fish Hotel Kaohsiung (鮪魚家族飯店高雄館) | Check-in: 2026-12-07 (15:00) | Check-out: 2026-12-09 (11:00) | No. 214, Jianguo 3rd Rd., Sanmin Dist.'
+      }
+    ];
+
+    const checklistItems = [
+      {
+        id: 'twac',
+        badge: '필수 · 무료',
+        title: '대만 온라인 입국신고서(TWAC) 등록',
+        desc: '공식 사이트(twac.immigration.gov.tw)에서 영문으로 작성하세요. 동행인(최대 10명)까지 한 번에 등록 가능하며, 완료 후 받은 이메일 확인서만 휴대폰에 저장하면 됩니다. 유료 대행 사이트를 피하세요.'
+      },
+      {
+        id: 'esim',
+        badge: '통신 · 요금방지',
+        title: 'eSIM 사전 등록 및 한국 회선 로밍 차단',
+        desc: '출국 전 와이파이에서 eSIM QR을 등록하세요. 인증 문자 수신을 위해 한국 회선은 켜두되, 반드시 [한국 회선 데이터 로밍 끄기] 및 [데이터 자동 전환 끄기]를 설정한 뒤 착륙 후 eSIM 데이터 로밍만 켜세요.'
+      },
+      {
+        id: 'hotel_msg',
+        badge: '숙소 안내',
+        title: '이팅 호텔 도착 예정 시간(17:30~18:00) 메시지 남기기',
+        desc: '첫 숙소인 이팅 호텔은 건물 9층 일부 호실을 운영하며 실물 열쇠를 사용합니다. 예약 앱 메시지로 도착 예정 시각을 미리 남겨 두면 체크인이 훨씬 매끄럽습니다.'
+      },
+      {
+        id: 'lounge',
+        badge: '공항 혜택',
+        title: '트립닷컴 VIP 라운지 QR코드 및 수하물 규정 확인',
+        desc: '김해공항 국제선 에어사이드 2층 게이트 9~10번 사이 스카이허브라운지(06:30~21:30) 이용을 위해 예약 내역의 QR코드를 확인하고, 제주항공 위탁 수하물 포함 여부를 점검하세요.'
+      },
+      {
+        id: 'adapter',
+        badge: '전자기기',
+        title: '110V(11자형) 어댑터 및 보조배터리 챙기기',
+        desc: '대만은 110V·60Hz(A·B타입)를 사용합니다. 11자형 변환 어댑터와 기내 반입용 보조배터리, 고데기·드라이기의 프리볼트(100~240V) 지원 여부를 확인하세요.'
+      },
+      {
+        id: 'packing',
+        badge: '의류 · 수영복',
+        title: '바람막이, 선글라스, 자외선 차단제, 수영복 패킹',
+        desc: '12월 초 낮 기온은 23~25°C로 따뜻하지만 컨딩은 해풍이 강합니다. 반팔·얇은 긴팔 레이어드와 바람막이, 샤토 비치 리조트 온수풀용 수영복을 꼭 챙기세요.'
+      }
+    ];
+
+    const spotGalleryData = [
+      {
+        id: 'pier2',
+        cat: 'kaohsiung',
+        isAlt: false,
+        dayTag: '2일차 (12/4 금)',
+        title: '보얼예술특구 (Pier-2 Art Center)',
+        enQuery: 'Pier-2 Art Center Kaohsiung',
+        igTag: '駁二藝術特區',
+        koQuery: '가오슝 보얼예술특구 후기',
+        googleRating: '4.5',
+        googleReviews: '36,800+',
+        hours: '10:00 – 20:00 (금·토 ~21:00)',
+        sceneType: 'pier2',
+        subtitle: '옛 항구 창고 갤러리 & 대형 아트 조형물',
+        naverSummary: '옛 항구 창고를 개조한 가오슝 대표 힙플레이스. 블로그 후기에서는 오전 10시 오픈 직후 한산할 때 대형 로봇 조형물과 써니힐(파인애플 케이크) 무료 시식 코스를 들르는 동선이 가장 만족도가 높습니다.'
+      },
+      {
+        id: 'dome',
+        cat: 'kaohsiung',
+        isAlt: false,
+        dayTag: '1일차 (12/3 목)',
+        title: '메이리다오역 빛의 돔 (Dome of Light)',
+        enQuery: 'Dome of Light Formosa Boulevard Station',
+        igTag: '美麗島站光之穹頂',
+        koQuery: '가오슝 메이리다오역 빛의돔',
+        googleRating: '4.4',
+        googleReviews: '14,200+',
+        hours: '06:00 – 24:00 (라이트쇼 11·15·20시)',
+        sceneType: 'dome',
+        subtitle: '세계 최대 스테인드글라스 유리 예술 돔',
+        naverSummary: '첫 숙소(이팅 호텔) 바로 앞 환승역에 위치한 세계 최대 유리 예술 작품. 네이버 블로그 후기 기준 1번·11번 출구 방향 광각 0.5배율로 바닥 대리석 반영까지 함께 담는 것이 인생샷 포인트입니다.'
+      },
+      {
+        id: 'lotus',
+        cat: 'kaohsiung',
+        isAlt: false,
+        dayTag: '5일차 (12/7 월)',
+        title: '롄츠탄 용호탑 (Dragon & Tiger Pagodas)',
+        enQuery: 'Dragon and Tiger Pagodas Kaohsiung',
+        igTag: '蓮池潭龍虎塔',
+        koQuery: '가오슝 용호탑 리모델링 후기',
+        googleRating: '4.5',
+        googleReviews: '21,500+',
+        hours: '08:00 – 18:00 (입장 무료)',
+        sceneType: 'lotus',
+        subtitle: '연못 위 쌍둥이 탑과 석양 명소',
+        naverSummary: '용의 입으로 들어가 호랑이 입으로 나오면 액운이 사라진다는 가오슝 랜드마크. 해 질 녘 노을과 조명이 켜지는 오후 4시 반~5시 반 사이 방문 후 인근 산펑궁 홍등 야경으로 이어가는 후기가 인기입니다.'
+      },
+      {
+        id: 'eluanbi',
+        cat: 'kenting',
+        isAlt: false,
+        dayTag: '4일차 (12/6 일)',
+        title: '어롼비 공원 & 등대 (Eluanbi Lighthouse)',
+        enQuery: 'Eluanbi Lighthouse Kenting',
+        igTag: '鵝鑾鼻燈塔',
+        koQuery: '컨딩 어롼비 등대 전동스쿠터 후기',
+        googleRating: '4.4',
+        googleReviews: '15,900+',
+        hours: '09:00 – 17:00 (입장료 NT$60)',
+        sceneType: 'eluanbi',
+        subtitle: '동아시아의 빛 순백색 등대 & 푸른 초원',
+        naverSummary: '동아시아의 빛이라 불리는 순백색 등대와 푸른 잔디밭의 대비가 압권. 한국인 블로거들은 전동 스쿠터로 오전에 방문해 룽판공원 절벽 뷰와 묶어 도는 코스를 컨딩 최고의 하이라이트로 꼽습니다.'
+      },
+      {
+        id: 'kenting_beach',
+        cat: 'kenting',
+        isAlt: false,
+        dayTag: '3~4일차 (12/5~6)',
+        title: '컨딩 다완 해변 & 선범석 (Chuanfanshih)',
+        enQuery: 'Chuanfanshih Sail Rock Kenting',
+        igTag: '船帆石',
+        koQuery: '컨딩 샤토비치리조트 다완해변 후기',
+        googleRating: '4.5',
+        googleReviews: '9,400+',
+        hours: '24시간 개방 (해변 산책)',
+        sceneType: 'beach',
+        subtitle: '에메랄드빛 컨딩 해안 & 리조트 전용 비치',
+        naverSummary: '샤토 비치 리조트 전용 해변(다완)에서 바로 이어지는 에메랄드빛 바다. 12월에는 파도가 거세 해수욕 대신 해변 산책·일몰 감상 후 리조트 온수풀에서 호캉스를 즐기는 후기가 압도적으로 좋습니다.'
+      },
+      {
+        id: 'chihkan',
+        cat: 'tainan',
+        isAlt: false,
+        dayTag: '6일차 (12/8 화)',
+        title: '타이난 츠칸러우 (Chihkan Tower)',
+        enQuery: 'Chihkan Tower Tainan',
+        igTag: '赤崁樓',
+        koQuery: '타이난 츠칸러우 당일치기 후기',
+        googleRating: '4.4',
+        googleReviews: '18,700+',
+        hours: '08:30 – 21:00 (입장료 NT$70)',
+        sceneType: 'chihkan',
+        subtitle: '17세기 옛 요새 위에 세워진 고풍 누각',
+        naverSummary: '17세기 네덜란드 요새 위에 세워진 타이난 역사의 중심지. 블로그 후기에서는 츠칸러우 관람 후 바로 길 건너 밀크티 원조 격인 한린차관이나 궈화지에 먹거리 골목으로 걸어가는 동선을 추천합니다.'
+      },
+      {
+        id: 'shennong',
+        cat: 'tainan',
+        isAlt: false,
+        dayTag: '6일차 (12/8 화)',
+        title: '타이난 신눙지에 홍등 골목 (Shennong St.)',
+        enQuery: 'Shennong Street Tainan',
+        igTag: '神農街',
+        koQuery: '타이난 신눙지에 야경 카페 후기',
+        googleRating: '4.4',
+        googleReviews: '16,300+',
+        hours: '상시 개방 (상점·펍 14:00~23:00)',
+        sceneType: 'shennong',
+        subtitle: '붉은 홍등이 켜지는 청나라 목조 골목 야경',
+        naverSummary: '청나라 시대 상인들의 목조 건물에 붉은 홍등이 켜지는 타이난 감성 골목. 해가 진 오후 6시 이후 조명이 켜지면 분위기가 절정에 달하며, 골목 안쪽 루프톱 펍과 소품샵 구경이 쏠쏠합니다.'
+      },
+      {
+        id: 'gangyuan',
+        cat: 'food',
+        isAlt: false,
+        dayTag: '2일차 점심 (12/4 금)',
+        title: '항원우육면 (Gangyuan Beef Noodle)',
+        enQuery: 'Gangyuan Beef Noodle Kaohsiung',
+        igTag: '港園牛肉麵',
+        koQuery: '가오슝 항원우육면 비빔우육면 후기',
+        googleRating: '4.2',
+        googleReviews: '7,800+',
+        hours: '10:30 – 20:00 (연중무휴)',
+        sceneType: 'noodle',
+        subtitle: '70년 전통 비빔우육면(牛肉拌麵) 성지',
+        naverSummary: '보얼예술특구 도보 5분 거리의 70년 전통 우육면 성지. 한국인 블로그에서는 국물 우육면보다 쫄깃한 면발에 진한 고기 소스를 비벼 먹는 비빔우육면(牛肉拌麵)과 족발(豬腳) 조합이 1순위 추천입니다.'
+      },
+      {
+        id: 'ruifeng',
+        cat: 'food',
+        isAlt: false,
+        dayTag: '1~2일차 저녁',
+        title: '루이펑 야시장 (Ruifeng Night Market)',
+        enQuery: 'Ruifeng Night Market Kaohsiung',
+        igTag: '瑞豐夜市',
+        koQuery: '가오슝 루이펑 야시장 추천 음식 휴무',
+        googleRating: '4.3',
+        googleReviews: '45,100+',
+        hours: '17:00 – 24:00 (월·수요일 휴무!)',
+        sceneType: 'market',
+        subtitle: '지파이·후자오빙·수박주스 먹거리 천국',
+        naverSummary: '현지인이 가장 많이 찾는 가오슝 최대 먹거리 야시장. 반드시 월·수 휴무를 피해야 하며, 천사 지파이·화덕만두(후자오빙)·고구마볼·수박주스가 네이버 블로그 인증 필수 먹거리입니다.'
+      },
+      {
+        id: 'wenzhang',
+        cat: 'food',
+        isAlt: false,
+        dayTag: '6일차 타이난',
+        title: '타이난 문장우육탕 (Wenzhang Beef Soup)',
+        enQuery: 'Wenzhang Beef Soup Tainan',
+        igTag: '文章牛肉湯',
+        koQuery: '타이난 문장우육탕 소고기덮밥 후기',
+        googleRating: '4.3',
+        googleReviews: '11,200+',
+        hours: '10:30 – 02:00 (화요일 영업!)',
+        sceneType: 'beefsoup',
+        subtitle: '신선한 생소고기 탕 & 소고기 덮밥 맛집',
+        naverSummary: '화요일 정기 휴무인 육천우육탕 대신 6일차(12/8 화)에 완벽히 갈 수 있는 타이난 대표 우육탕 맛집. 갓 썬 생소고기에 뜨거운 육수를 부어 내는 담백한 국물과 소고기 덮밥 세트가 한국인 입맛에 딱 맞습니다.'
+      },
+      // 8 Curated Alternative Candidate Spots
+      {
+        id: 'alt_sizihwan',
+        cat: 'kaohsiung',
+        isAlt: true,
+        dayTag: '✨ 대체 후보 · 가오슝',
+        title: '시즈완 일몰 & 타카오 철도문화원',
+        enQuery: 'Sizihwan Sunset Viewpoint Kaohsiung',
+        igTag: '西子灣夕陽',
+        koQuery: '가오슝 시즈완 일몰 타카오 철도문화원',
+        googleRating: '4.5',
+        googleReviews: '12,400+',
+        hours: '상시 개방 (일몰 17:00 전후 추천)',
+        sceneType: 'beach',
+        subtitle: '붉게 물드는 가오슝 항구 석양 & 옛 기찻길',
+        naverSummary: '치진섬 대신 가오슝 본토에서 가장 황홀한 석양을 볼 수 있는 명소. 바로 옆 타카오 철도문화원 넓은 잔디밭에서 연을 날리며 인생샷을 남기는 코스가 인기입니다.'
+      },
+      {
+        id: 'alt_foguangshan',
+        cat: 'kaohsiung',
+        isAlt: true,
+        dayTag: '✨ 대체 후보 · 가오슝 외곽',
+        title: '불광산 불타기념관 (Fo Guang Shan)',
+        enQuery: 'Fo Guang Shan Buddha Museum Kaohsiung',
+        igTag: '佛光山佛陀紀念館',
+        koQuery: '가오슝 불광산 불타기념관 가는법 후기',
+        googleRating: '4.7',
+        googleReviews: '27,900+',
+        hours: '09:00 – 18:00 (화요일 휴관!)',
+        sceneType: 'lotus',
+        subtitle: '압도적 스케일의 대불과 8개 탑 성지',
+        naverSummary: '쭤잉역에서 하버드 익스프레스(E02) 버스로 35분 거리. 거대한 대불과 8개의 탑이 대칭을 이루는 압도적인 규모로, 부모님과도 극찬받는 가오슝 1위 평점 명소입니다(화요일 휴무 주의).'
+      },
+      {
+        id: 'alt_loveriver',
+        cat: 'kaohsiung',
+        isAlt: true,
+        dayTag: '✨ 대체 후보 · 가오슝 야경',
+        title: '아이허 사랑의 강 곤돌라 & 팝뮤직센터',
+        enQuery: 'Kaohsiung Music Center Love River',
+        igTag: '高雄流行音樂中心',
+        koQuery: '가오슝 유행음악센터 아이허강 유람선 야경',
+        googleRating: '4.6',
+        googleReviews: '19,100+',
+        hours: '야간 조명 18:00 – 23:00',
+        sceneType: 'pier2',
+        subtitle: '미래지향적 해안 건축물과 강변 산책',
+        naverSummary: '보얼예술특구와 연결된 가오슝의 신상 야경 랜드마크. 해 질 무렵 강변 산책로를 따라 걸으며 가오슝 유행음악센터의 LED 야경과 리버 크루즈를 즐기기에 완벽합니다.'
+      },
+      {
+        id: 'alt_baishawan',
+        cat: 'kenting',
+        isAlt: true,
+        dayTag: '✨ 대체 후보 · 컨딩 서부',
+        title: '컨딩 바이사완 해변 (Baishawan Beach)',
+        enQuery: 'Baishawan Beach Kenting',
+        igTag: '墾丁白沙灣',
+        koQuery: '컨딩 바이사완 해변 라이프오브파이 후기',
+        googleRating: '4.5',
+        googleReviews: '11,800+',
+        hours: '24시간 개방 (해변 산책)',
+        sceneType: 'beach',
+        subtitle: '영화 <라이프 오브 파이> 촬영지 백사장',
+        naverSummary: '새하얀 조개껍데기 모래사장이 펼쳐진 서부 해안 비치. 동부 룽판공원 대신 서부 허우비후 어항과 묶어 여유롭게 바다 멍을 때리기 좋은 한적한 해변입니다.'
+      },
+      {
+        id: 'alt_guanshan',
+        cat: 'kenting',
+        isAlt: true,
+        dayTag: '✨ 대체 후보 · 컨딩 일몰',
+        title: '컨딩 관산 일몰 전망대 (Guanshan Sunset)',
+        enQuery: 'Guanshan Sunset Viewpoint Kenting',
+        igTag: '關山夕照',
+        koQuery: '컨딩 관산 일몰 전망대 스쿠터 후기',
+        googleRating: '4.5',
+        googleReviews: '7,600+',
+        hours: '14:30 – 18:30 (입장료 NT$60)',
+        sceneType: 'eluanbi',
+        subtitle: 'CNN 선정 세계 12대 석양 명소',
+        naverSummary: '해발 152m 언덕 위에서 대만 해협으로 떨어지는 붉은 태양을 내려다보는 컨딩 최고의 일몰 스팟. 오후 4시 반쯤 도착해 5시 15분경 일몰을 감상하는 일정이 딱 좋습니다.'
+      },
+      {
+        id: 'alt_hengchun_market',
+        cat: 'kenting',
+        isAlt: true,
+        dayTag: '✨ 대체 후보 · 일요일 밤 한정',
+        title: '헝춘 일요 야시장 (Hengchun Sunday Night Market)',
+        enQuery: 'Hengchun Night Market Pingtung',
+        igTag: '恆春夜市',
+        koQuery: '컨딩 헝춘 일요 야시장 후기',
+        googleRating: '4.3',
+        googleReviews: '6,200+',
+        hours: '매주 일요일 17:30 – 23:00 한정!',
+        sceneType: 'market',
+        subtitle: '일요일 밤에만 열리는 현지인 찐 로컬 야시장',
+        naverSummary: '4일차(12/6)가 딱 일요일! 관광지 물가인 컨딩 야시장 대신 현지인들이 몰리는 일요일 한정 헝춘 야시장에 가면 훨씬 저렴하고 푸짐한 로컬 먹거리와 게임 노점을 만날 수 있습니다.'
+      },
+      {
+        id: 'alt_anping',
+        cat: 'tainan',
+        isAlt: true,
+        dayTag: '✨ 대체 후보 · 타이난 안핑',
+        title: '타이난 안핑 고보 & 안핑 트리하우스',
+        enQuery: 'Anping Tree House Tainan',
+        igTag: '安平樹屋',
+        koQuery: '타이난 안핑 트리하우스 안핑고보 후기',
+        googleRating: '4.4',
+        googleReviews: '14,500+',
+        hours: '08:30 – 17:30 (입장료 NT$70)',
+        sceneType: 'chihkan',
+        subtitle: '거대한 반얀나무 뿌리가 건물을 감싼 신비 공간',
+        naverSummary: '오래된 소금 창고를 거대한 반얀나무가 집어삼킨 듯한 신비로운 포토존. 문장우육탕 본점이 바로 안핑 지구에 있어 점심 식사 후 산책 코스로 찰떡입니다.'
+      },
+      {
+        id: 'alt_chimei',
+        cat: 'tainan',
+        isAlt: true,
+        dayTag: '✨ 대체 후보 · 타이난 박물관',
+        title: '타이난 치메이 박물관 (Chimei Museum)',
+        enQuery: 'Chimei Museum Tainan',
+        igTag: '奇美博物館',
+        koQuery: '타이난 치메이 박물관 예약 후기',
+        googleRating: '4.7',
+        googleReviews: '39,200+',
+        hours: '09:30 – 17:30 (수요일 휴관)',
+        sceneType: 'eluanbi',
+        subtitle: '대만 속 유럽 베르사유 궁전 감성 박물관',
+        naverSummary: '가오슝에서 타이난으로 가는 기차역(바오안역) 바로 인근에 위치한 유럽풍 대리석 박물관. 야외 아폴로 분수대와 정원만 걸어도 인생샷을 수십 장 건질 수 있습니다.'
+      }
+    ];
+
+    const daySwapOptions = {
+      0: {
+        dayLabel: '1일차 · 12/3 (목)',
+        defaultTitle: '광주 출발 → 김해공항 출국 → 가오슝 입성 & 야시장 첫날밤',
+        options: [
+          {
+            id: 'd0_default',
+            tag: '기본 추천 일정',
+            title: '메이리다오역 빛의 돔 & 류허/루이펑 야시장 첫날밤',
+            route: '공항 ATM·교통카드 → KMRT 레드라인 메이리다오역 빛의 돔(★4.4) → 이팅 호텔 체크인 → 야시장 직행',
+            food: '류허 야시장(★4.0, 매일) 또는 목요일 영업하는 루이펑 야시장(★4.3) · 라오지앙 홍차우유(★4.1)',
+            tip: '20:00 빛의 돔 라이트쇼 관람 후 11번 출구로 나가면 류허 야시장 입구와 바로 연결됩니다.'
+          },
+          {
+            id: 'd0_alt1',
+            tag: '야경·감성 대안',
+            title: '중앙공원역 어반 스포트라이트 & 신쿠장 쇼핑거리 야간 산책',
+            route: '이팅 호텔 체크인 → KMRT 1정거장 중앙공원역(★4.4) 야간 조명 산책 → 신쿠장 젊음의 거리 구경',
+            food: '신쿠장 거리 길거리 탕후루·버블티 & 현지 훠궈/철판요리 로컬 식당',
+            tip: '첫날 새벽 6시 40분부터 이동해 피곤하다면, 복잡한 야시장 대신 숙소 한 정거장 거리인 중앙공원·신쿠장 거리에서 가볍게 식사 후 휴식하기 좋습니다.'
+          },
+          {
+            id: 'd0_alt2',
+            tag: '미식·쇼핑 대안',
+            title: '한신 아레나 백화점 딘타이펑 & 루이펑 야시장 올인원',
+            route: '이팅 호텔 짐 풀기 → KMRT 쥐단역 한신 아레나 백화점(★4.4) → 도보 5분 루이펑 야시장(★4.3)',
+            food: '한신 아레나 딘타이펑(샤오롱바오·우육면) 쾌적한 저녁 식사 후 루이펑 야시장 디저트 투어',
+            tip: '첫날 밤 쾌적한 실내 에어컨 식당에서 샤오롱바오를 먹고 바로 옆 루이펑 야시장 구경까지 한 번에 해결하는 동선입니다.'
+          }
+        ]
+      },
+      1: {
+        dayLabel: '2일차 · 12/4 (금)',
+        defaultTitle: '보얼예술특구 창고 카페 · 치진섬 페리 선셋 · 금요일 밤 야시장',
+        options: [
+          {
+            id: 'd1_default',
+            tag: '기본 추천 일정',
+            title: '보얼예술특구 → 치진섬 페리 선셋 → 루이펑 야시장',
+            route: '보얼예술특구(★4.5) → 구산 페리 → 치진섬(★4.5) 등대·해변 → 다카오 영국영사관(★4.3) 일몰 → 루이펑 야시장',
+            food: '항원우육면(★4.2) · 창고 카페 루런 5호점(★4.4) · 치진섬 선셋바 · 루이펑 야시장(★4.3)',
+            tip: '항원우육면 10시 30분 오픈런 후 보얼 창고 상점과 써니힐 무료 시식을 즐기세요.'
+          },
+          {
+            id: 'd1_alt1',
+            tag: '바다·건축 야경 대안',
+            title: '보얼예술특구 → 시즈완 일몰 → 가오슝 팝뮤직센터 & 아이허 유람선',
+            route: '보얼예술특구(★4.5) → 타카오 철도문화원 → 시즈완(★4.5) 석양 → 가오슝 유행음악센터(★4.6) 야경·리버크루즈',
+            food: '옌청구 노포 오리밥(야러우전 ★4.3) · 빙수 성지 하이즈빙(★4.1) · 강변 야외 펍',
+            tip: '페리 대기 줄 없이 본토에서 시즈완 일몰과 가오슝 최신 랜드마크인 유행음악센터 LED 야경을 만끽하는 코스입니다.'
+          },
+          {
+            id: 'd1_alt2',
+            tag: '웅장한 사원·쇼핑 대안',
+            title: '불광산 불타기념관 반일 투어 → 보얼예술특구 야간 산책',
+            route: '쭤잉역 E02 버스 → 불광산 불타기념관(★4.7, 35분 소요) → 오후 귀환 후 보얼예술특구 & 옌청구 야식',
+            food: '불광산 내 채식 뷔페/카페 · 저녁은 옌청구 로컬 딤섬 및 밀크티 거리 투어',
+            tip: '대만 남부 최대 규모 건축물인 불광산 대불을 보고 오후에 시내로 돌아오는 알찬 코스입니다.'
+          }
+        ]
+      },
+      2: {
+        dayLabel: '3일차 · 12/5 (토)',
+        defaultTitle: '가오슝 모닝 커피 → 컨딩 익스프레스 9189 남하 & 다완 해변 노을',
+        options: [
+          {
+            id: 'd2_default',
+            tag: '기본 추천 일정',
+            title: '가오슝 모닝 카페 → 9189 급행버스 컨딩 입성 & 컨딩 야시장',
+            route: '가오슝 카페(로인커피 ★4.6) → 12:00 체크아웃 → 쭤잉역 9189번 탑승(약 2시간) → 샤토 리조트 체크인 → 다완 해변',
+            food: '로인커피 모닝 브런치 · 컨딩 메인 스트리트(컨딩 야시장 ★4.1) 해산물 및 길거리 음식',
+            tip: '토요일 낮에는 쭤잉역 2층 2번 출구 앞 카운터에서 왕복권(NT$600)과 좌석 번호표를 미리 받으세요.'
+          },
+          {
+            id: 'd2_alt1',
+            tag: '리조트 일찍 입성 대안',
+            title: '오전 10시 조기 출발 → 컨딩 촨판스(선범석) & 리조트 온수풀 직행',
+            route: '10:00 조기 체크아웃 → 쭤잉역 9189번 탑승 → 12:30 컨딩 도착 짐 보관 → 선범석 산책 → 15:00 온수풀 입수',
+            food: '컨딩 거리 딤섬·로컬 우육면 점심 · 저녁은 헝춘 고성 맛집 택시 이동',
+            tip: '샤토 비치 리조트 숙박비를 100% 뽕뽑기 위해 낮 12시대에 컨딩에 도착해 해변과 수영장을 길게 누리는 플랜입니다.'
+          }
+        ]
+      },
+      3: {
+        dayLabel: '4일차 · 12/6 (일)',
+        defaultTitle: '오전 전동 스쿠터 해안 투어 + 오후 리조트 온수 수영장 놀멍쉬멍',
+        options: [
+          {
+            id: 'd3_default',
+            tag: '기본 추천 일정',
+            title: '동부 해안 전동 스쿠터(룽판공원·어롼비) + 오후 리조트 온수풀',
+            route: '전동 스쿠터 대여 → 룽판공원(★4.7) → 어롼비 등대(★4.4) → 허우비후 어항 점심 → 15:30 리조트 온수풀·자쿠지',
+            food: '허우비후 아싱 사시미(★4.2) · 헝춘 고성 스푼인포켓 카페(★4.5)',
+            tip: '해가 쨍한 오전에 동부 해안을 돌고, 바람이 차가워지는 오후 3시 반부터 온수풀에서 쉬는 황금 비율입니다.'
+          },
+          {
+            id: 'd3_alt1',
+            tag: '서부 해변·일몰 대안',
+            title: '서부 해안 투어(바이사완 해변·마오비터우) → 관산 일몰 → 헝춘 일요 야시장',
+            route: '전동 스쿠터 서부 코스 → 허우비후 회 점심 → 바이사완 백사장(★4.5) → 관산 일몰(★4.5) → 헝춘 일요 야시장(★4.3)',
+            food: '허우비후 회덮밥 · 헝춘 고성 녹두 디저트 · 일요일 밤에만 열리는 헝춘 로컬 야시장 먹거리',
+            tip: '12/6(일)은 일요일 한정 헝춘 야시장이 열리는 날! 서부 바다와 관산 석양을 본 뒤 로컬 야시장으로 마무리하세요.'
+          },
+          {
+            id: 'd3_alt2',
+            tag: '무면허·우천 힐링 대안',
+            title: '스쿠터 없이 리조트 올데이 호캉스 + 택시로 국립해양생물박물관',
+            route: '오전 리조트 전용 해변·온수풀 여유 → 오후 택시로 국립해양생물박물관(★4.6, 아시아 최대 해저터널) 관람',
+            food: '샤토 리조트 조식/런치 & 저녁은 헝춘 고성 감성 레스토랑',
+            tip: '스쿠터 운전이 부담스럽거나 바람이 너무 강한 날 가장 쾌적하고 안전하게 컨딩을 즐기는 대안입니다.'
+          }
+        ]
+      },
+      4: {
+        dayLabel: '5일차 · 12/7 (월)',
+        defaultTitle: '리조트 아침 산책 → 가오슝 북상 → 롄츠탄 용호탑 & 산펑궁 야경',
+        options: [
+          {
+            id: 'd4_default',
+            tag: '기본 추천 일정',
+            title: '가오슝 복귀 → 롄츠탄 용호탑 석양 & 산펑궁 붉은 홍등 야경',
+            route: '11:00 체크아웃 → 9189/9188 버스 가오슝 복귀 → 피시 호텔 체크인 → 롄츠탄 용호탑(★4.5) → 산펑궁(★4.6) 야경',
+            food: '롄츠탄 호수뷰 카페 · 저녁은 월요일 휴무인 루이펑 대신 류허 야시장(★4.0) & 바야오허차 밀크티(★4.5)',
+            tip: '월요일은 루이펑 야시장 휴무일이므로 산펑궁 홍등 야경과 류허 야시장 동선이 최적입니다.'
+          },
+          {
+            id: 'd4_alt1',
+            tag: '쇼핑·미식 중심 대안',
+            title: '가오슝 복귀 → 싼둬 상권 백화점 투어 & 85스카이타워 주변 로컬 맛집',
+            route: '11:00 체크아웃 → 가오슝 복귀·피시 호텔 체크인 → 싼둬 상권 쇼핑몰 & 시립도서관 총관(★4.7) 야경 전망',
+            food: '링야 자창 야시장(★4.3, 월요일 영업! 현지인 야시장) 로컬 꼬치·딤섬',
+            tip: '가오슝 시립도서관 총관 옥상 정원은 무료로 야경을 볼 수 있는 숨은 명소이며 인근 링야 야시장과 가깝습니다.'
+          }
+        ]
+      },
+      5: {
+        dayLabel: '6일차 · 12/8 (화)',
+        defaultTitle: '기차로 30분! 고즈넉한 옛 도시 타이난 미식·카페 원정',
+        options: [
+          {
+            id: 'd5_default',
+            tag: '기본 추천 일정 (타이난)',
+            title: 'TRA 자강호 30분! 타이난 츠칸러우 · 궈화지에 · 신눙지에 홍등 야경',
+            route: '가오슝역 → 자강호(30분) → 궈화지에 먹거리 → 정싱지에·용러시장 2층 카페 → 츠칸러우(★4.4) → 신눙지에(★4.4) 야경',
+            food: '안핑 문장우육탕(★4.3, 화요일 영업) · 용러시장 秘氏咖啡 · 한린차관 원조 밀크티',
+            tip: '츠칸러우 관람 후 맞은편 한린차관 밀크티와 신눙지에 저녁 홍등 야경을 묶는 코스가 가장 알찹니다.'
+          },
+          {
+            id: 'd5_alt1',
+            tag: '타이난 예술·안핑 대안',
+            title: '타이난 치메이 박물관(베르사유 감성) → 안핑 트리하우스 & 고보 투어',
+            route: '가오슝역 → 바오안역 치메이 박물관(★4.7) → 안핑 트리하우스(★4.4) & 안핑 옛거리 → 타이난역 복귀',
+            food: '안핑 문장우육탕 본점(★4.3) · 안핑 두화(연두부 디저트 ★4.4) · 새우롤(샤쥐안)',
+            tip: '인생샷을 최우선으로 원한다면 치메이 박물관의 순백색 대리석 정원과 안핑 트리하우스 코스를 강력 추천합니다.'
+          },
+          {
+            id: 'd5_alt2',
+            tag: '가오슝 휴식 대안',
+            title: '기차 이동 없이 가오슝 도심 로스터리 카페 · 전신 마사지 · 루이펑 야시장',
+            route: '느긋한 늦잠 → 가오슝 스페셜티 카페 투어 → 발·전신 마사지 힐링 → 화요일 영업하는 루이펑 야시장(★4.3)',
+            food: '로인커피(★4.6) · 가오슝 노포 딤섬 · 루이펑 야시장 지파이·후자오빙 재방문',
+            tip: '컨딩 2박 후 체력 충전이 필요할 때 가오슝 시내에서 여유롭게 쉬며 화요일에 여는 루이펑 야시장을 즐기는 코스입니다.'
+          }
+        ]
+      },
+      6: {
+        dayLabel: '7일차 · 12/9 (수)',
+        defaultTitle: '가오슝 마지막 브런치·카페 & 기념품 쇼핑 → 17:05 부산 귀국',
+        options: [
+          {
+            id: 'd6_default',
+            tag: '기본 추천 일정',
+            title: '단단버거 브런치 · 스페셜티 카페 & 펑리수/까르푸 쇼핑 → 공항 이동',
+            route: '11:00 체크아웃(프런트 짐 보관) → 단단버거 & 카페 → 기념품 쇼핑 → 14:00 호텔 출발(KMRT 20분) → 17:05 7C6256 출발',
+            food: '단단버거(★4.3) · 칭 커피(★4.6) · 밀크티(우눙 ★4.4 · 마구차팡 ★4.3)',
+            tip: '귀국편 수속 마감은 출발 50분 전(16:15)입니다. 오후 2시에는 호텔에서 짐을 찾아 출발하세요.'
+          },
+          {
+            id: 'd6_alt1',
+            tag: '쇼핑 몰빵 대안',
+            title: '드림몰(통일시대 백화점) 기념품 원스톱 쇼핑 & 실내 브런치',
+            route: '11:00 체크아웃(짐 보관) → KMRT 카이쉬안역 드림몰(★4.4) 기념품·쇼핑몰 투어 → 14:00 짐 회수 후 공항 직행',
+            food: '드림몰 내 대만 로컬 레스토랑 & 춘수당 버블티 · 공항 면세점 펑리수',
+            tip: '마지막 날 날씨가 덥거나 비가 올 때 대형 쇼핑몰 안에서 식사와 기념품 포장을 한 번에 끝내는 안전한 동선입니다.'
+          }
+        ]
+      }
+    };
+
+    const phrasesData = [
+      { id: 'p1', cat: 'food', ko: '고수 빼주세요 (가장 중요!)', tc: '不要香菜', pron: '부야오 샹차이 (Bù yào xiāng cài)' },
+      { id: 'p2', cat: 'food', ko: '덜 맵게 해주세요', tc: '小辣就好', pron: '샤오라 지우하오 (Xiǎo là jiù hǎo)' },
+      { id: 'p3', cat: 'food', ko: '추천 메뉴가 무엇인가요?', tc: '請問有什麼推薦的？', pron: '칭원 여우 선머 퉈이지엔 더?' },
+      { id: 'p4', cat: 'food', ko: '여기서 먹고 갈게요 (내식)', tc: '內用', pron: '네이용 (Nèi yòng)' },
+      { id: 'p5', cat: 'food', ko: '포장해 갈게요 (테이크아웃)', tc: '外帶', pron: '와이다이 (Wài dài)' },
+      { id: 'p6', cat: 'food', ko: '밀크티: 얼음 적게, 당도 30%로 주세요', tc: '微冰、三分糖，謝謝', pron: '웨이빙, 싼펀탕, 시에시에' },
+      { id: 'p7', cat: 'food', ko: '물수건 / 휴지 좀 주실 수 있나요?', tc: '請問有面紙嗎？', pron: '칭원 여우 미엔즈 마?' },
+      { id: 'p8', cat: 'transit', ko: '이 버스 컨딩(샤토 리조트) 가나요?', tc: '請問這班車有到墾丁（夏都）嗎？', pron: '칭원 저빤처 여우 따오 컨딩(샤두) 마?' },
+      { id: 'p9', cat: 'transit', ko: '컨딩 아치(墾丁牌樓)에서 내려주세요', tc: '麻煩在「墾丁牌樓」下車，謝謝', pron: '마판 짜이 컨딩파이러우 시아처, 시에시에' },
+      { id: 'p10', cat: 'transit', ko: '기사님, 이 주소로 가주세요', tc: '司機先生，請載我們去這個地址', pron: '쓰지 시엔성, 칭 짜이 워먼 취 저거 띠즈' },
+      { id: 'p11', cat: 'transit', ko: '가오슝역 / 쭤잉 고속철도역으로 가주세요', tc: '請去高雄車站 / 左營高鐵站', pron: '칭 취 가오슝처짠 / 쭤잉 가오티에짠' },
+      { id: 'p12', cat: 'transit', ko: '타이난 가는 기차 승강장이 어디인가요?', tc: '請問往台南的月台在哪裡？', pron: '칭원 왕 타이난 더 위에타이 짜이 날리?' },
+      { id: 'p13', cat: 'scooter', ko: '전동 스쿠터(면허 불필요) 2대 빌리고 싶어요', tc: '我們想租兩台電動車（免駕照的）', pron: '워먼 샹 주 량타이 띠엔똥처 (미엔지아짜오 더)' },
+      { id: 'p14', cat: 'scooter', ko: '하루 대여료가 얼마이고, 반납은 몇 시까지인가요?', tc: '請問一天多少錢？幾點以前要還車？', pron: '칭원 이티엔 뚜어샤오치엔? 지디엔 이치엔 야오 환처?' },
+      { id: 'p15', cat: 'scooter', ko: '배터리가 다 됐어요, 교체할 수 있나요?', tc: '電池沒電了，請問可以換電池嗎？', pron: '띠엔츠 메이띠엔 러, 칭원 커이 환 띠엔츠 마?' },
+      { id: 'p16', cat: 'scooter', ko: '체크인하고 싶어요 / 짐 먼저 맡길 수 있나요?', tc: '我們要辦理入住 / 可以先寄放行李嗎？', pron: '워먼 야오 빤리 루주 / 커이 시엔 지팡 싱리 마?' },
+      { id: 'p17', cat: 'shop', ko: '이지카드(교통카드) 충전해 주세요', tc: '請幫我加值悠遊卡', pron: '칭 빵 워 지아즈 여우여우카' },
+      { id: 'p18', cat: 'shop', ko: '비닐봉투 하나 주세요 (유료)', tc: '請給我一個塑膠袋', pron: '칭 게이 워 이거 쑤지아오따이' },
+      { id: 'p19', cat: 'shop', ko: '신용카드 / 애플페이 결제 되나요?', tc: '請問可以刷卡嗎？', pron: '칭원 커이 슈아카 마?' },
+      { id: 'p20', cat: 'shop', ko: '택스 리펀(세금 환급) 서류 가능할까요?', tc: '請問可以辦理退稅嗎？', pron: '칭원 커이 빤리 퉈이쉐이 마?' },
+      { id: 'p21', cat: 'shop', ko: '화장실이 어디에 있나요?', tc: '請問洗手間在哪裡？', pron: '칭원 시서우지엔 짜이 날리?' },
+      { id: 'p22', cat: 'shop', ko: '감사합니다 / 실례합니다 (죄송합니다)', tc: '謝謝 / 不好意思', pron: '시에시에 / 부하오이스' }
+    ];
+
+    const souvenirsData = [
+      {
+        id: 'souv_sunnyhills',
+        cat: 'snack',
+        badge: '펑리수 1티어',
+        name: '써니힐 펑리수 (微熱山丘 SunnyHills)',
+        price: '약 NT$500 (10개입)',
+        where: '가오슝 보얼예술특구 매장 (2일차 동선!)',
+        desc: '100% 대만산 토종 파인애플 속을 채운 프리미엄 펑리수. 보얼예술특구 매장에 들어가면 1인당 펑리수 1개와 따뜻한 우롱차를 무료 시식으로 내어줍니다.'
+      },
+      {
+        id: 'souv_jiuzhennan',
+        cat: 'snack',
+        badge: '가오슝 원조',
+        name: '구진남 펑리수 (舊振南 Jiu Zhen Nan)',
+        price: '약 NT$420~600',
+        where: '가오슝 한신 아레나 · 쭤잉 고속철도역 매장',
+        desc: '1890년 가오슝에서 시작한 백년 전통 제과점. 버터 풍미가 깊고 고급스러운 패키지 덕분에 부모님·직장 선물로 실패가 없습니다.'
+      },
+      {
+        id: 'souv_saintpeter',
+        cat: 'snack',
+        badge: '누가크래커',
+        name: '세인트피터 커피 누가크래커 (聖比德)',
+        price: '약 NT$220~260',
+        where: '가오슝 쭤잉역 인근 / 까르푸 / 공항 면세점',
+        desc: '바삭한 파 크래커 사이에 쫀득하고 진한 커피 누가가 들어 있어 이에 달라붙지 않고 단짠 조화가 뛰어납니다.'
+      },
+      {
+        id: 'souv_sugarspice',
+        cat: 'snack',
+        badge: '아몬드 누가',
+        name: '슈가앤스파이스 누가 (糖村 Sugar & Spice)',
+        price: '약 NT$380~450',
+        where: '가오슝 한신 아레나 · 드림몰 백화점',
+        desc: '프랑스산 고메 버터와 캘리포니아산 구운 아몬드를 넣어 우유 풍미가 폭발하는 대만 국민 누가 캔디입니다.'
+      },
+      {
+        id: 'souv_wangde',
+        cat: 'tea',
+        badge: '프리미엄 대만차',
+        name: '왕덕전 차장 (王德傳 Wang De Chuan)',
+        price: '약 NT$650~1,200',
+        where: '타이난 본점 (6일차) / 가오슝 한신 아레나',
+        desc: '1862년 타이난에서 창립한 명품 차 브랜드. 붉은 원통 틴케이스에 담긴 동방미인차·금훤 우롱차는 인테리어 소품으로도 훌륭합니다.'
+      },
+      {
+        id: 'souv_315pm',
+        cat: 'tea',
+        badge: '가성비 밀크티',
+        name: '3시 15분 밀크티 티백 (3點1刻)',
+        price: '약 NT$130~160 (15개입)',
+        where: '까르푸 아이허점(24시간) · 뤄스푸점',
+        desc: '우롱찻잎을 로스팅해 만든 대만 원조 티백 밀크티. 오리지널(원위안), 얼그레이, 흑당 맛이 가장 인기가 많습니다.'
+      },
+      {
+        id: 'souv_chunshuitang',
+        cat: 'tea',
+        badge: '원조 펄밀크티',
+        name: '춘수당 쿵푸면 & 밀크티 드립백 (春水堂)',
+        price: '약 NT$250~380',
+        where: '가오슝 드림몰 · 한신 아레나 매장',
+        desc: '버블티를 세계 최초로 발명한 춘수당의 전용 찻잎 티백과 집에서 끓여 먹는 비빔면 패키지는 마니아층이 두텁습니다.'
+      },
+      {
+        id: 'souv_yifuku',
+        cat: 'tea',
+        badge: '타이난 전통차',
+        name: '이풍 동과차 블록 (義豐阿川冬瓜茶)',
+        price: '약 NT$80~120',
+        where: '타이난 츠칸러우 바로 옆 본점 (6일차)',
+        desc: '100년 전통 타이난 명물 동과차(겨울멜론 흑설탕차) 원액 블록. 물에 녹여 얼음을 띄우면 현지에서 마시던 달콤시원한 맛 그대로입니다.'
+      },
+      {
+        id: 'souv_kumquat',
+        cat: 'mart',
+        badge: '목캔디 필수템',
+        name: '금귤 레몬 캔디 (金桔檸檬糖)',
+        price: '약 NT$45~65',
+        where: '까르푸 / 편의점(세븐일레븐·패밀리마트)',
+        desc: '새콤달콤한 금귤 농축액이 들어 있어 여행 중 목이 칼칼할 때나 지인들에게 가볍게 나눠주기 좋은 가성비 최고 캔디입니다.'
+      },
+      {
+        id: 'souv_manhan',
+        cat: 'mart',
+        badge: '진짜 고기 컵라면',
+        name: '만한대찬 우육면 컵라면 (滿漢大餐)',
+        price: '약 NT$55~65 / 개',
+        where: '까르푸 · 편의점 (※ 한국 반입 규정 확인!)',
+        desc: '레토르트 큼직한 소고기 덩어리가 들어 있는 대만 대표 컵라면. ※ 주의: 축산물 검역 규정상 한국 입국 시 육가공품 반입 제한이 있으므로 현지 야식으로 드세요!'
+      },
+      {
+        id: 'souv_darlie',
+        cat: 'mart',
+        badge: '치약 쇼핑 1위',
+        name: '달리 흑인치약 & 초극세모 칫솔 (好來 DARLIE)',
+        price: '약 NT$80~130 (번들)',
+        where: '까르푸 · 왓슨스 · 코스메드',
+        desc: '상쾌한 민트향과 개운함으로 한국인들이 까르푸에서 1+1 행사로 쓸어 담는 스테디셀러 생필품입니다.'
+      },
+      {
+        id: 'souv_mybeauty',
+        cat: 'mart',
+        badge: '뷰티 마스크팩',
+        name: '마이뷰티다이어리 흑진주 마스크팩 (我的美麗日記)',
+        price: '약 NT$210~250 (8매입)',
+        where: '코스메드(COSMED) · 왓슨스 · 까르푸',
+        desc: '수분 보습력이 뛰어나고 시트가 얇아 밀착력이 좋은 대만 대표 마스크팩. 2박스 묶음 프로모션 시 가성비가 매우 높습니다.'
+      }
+    ];
+
+    const essentialApps = [
+      {
+        id: 'googlemaps',
+        cat: 'util',
+        badge: '내비·맛집 필수',
+        name: 'Google Maps (구글 지도)',
+        preAuth: '사전 인증 불필요',
+        desc: '대만은 구글 지도의 대중교통 실시간 도착 정보·도보 길찾기·식당 영업시간 정확도가 매우 높습니다. 저장 목록에 숙소 3곳과 야시장을 미리 별표해 두세요.'
+      },
+      {
+        id: 'bus_tw',
+        cat: 'transit',
+        badge: '컨딩 버스 실시간',
+        name: 'Bus+ 또는 대만 버스통(台灣等公車)',
+        preAuth: '사전 인증 불필요',
+        desc: '컨딩 익스프레스 9189번·9188번·컨딩 셔틀 101/102번의 실시간 위치와 정류장 도착 예정 시간을 초 단위로 확인할 수 있어 정류장에서 허탕 치는 일을 막아줍니다.'
+      },
+      {
+        id: 'tra_app',
+        cat: 'transit',
+        badge: '타이난 기차 예매',
+        name: '台鐵e訂通 (대만철도 공식 앱)',
+        preAuth: '여권번호로 바로 예매',
+        desc: '6일차(12/8) 가오슝역↔타이난역 자강호 좌석 예매 및 실시간 열차 지연 조회용입니다. 구간열차는 이지카드 태그로 타면 되지만 자강호는 좌석 예매가 편합니다.'
+      },
+      {
+        id: 'uber',
+        cat: 'transit',
+        badge: '가오슝·타이난 택시',
+        name: 'Uber (우버)',
+        preAuth: '한국에서 카드 등록 필수',
+        desc: '가오슝 시내와 타이난에서 짐 이동이나 야간 복귀 시 가장 편리합니다. 해외 결제 카드(트래블로그 등) 등록 및 SMS 인증을 한국에서 미리 끝내두세요.'
+      },
+      {
+        id: '55688',
+        cat: 'transit',
+        badge: '로컬 콜택시',
+        name: '55688 (대만대차대) 또는 LINE Taxi',
+        preAuth: '한국 번호 인증 권장',
+        desc: '우버가 잘 안 잡히는 외곽 지역이나 피크 시간대에 대만 최대 택시 회사를 부를 수 있는 앱입니다. 한국 번호로 미리 가입해 두면 현지에서 유용합니다.'
+      },
+      {
+        id: 'papago',
+        cat: 'util',
+        badge: '번체자 메뉴판 번역',
+        name: '네이버 파파고 (Papago)',
+        preAuth: '오프라인 팩 다운로드',
+        desc: '대만 로컬 식당·야시장 메뉴판은 한자(번체자)로만 적힌 곳이 많습니다. 카메라 실시간 번역을 켜면 주문 실수를 완벽히 줄일 수 있습니다.'
+      },
+      {
+        id: 'youbike',
+        cat: 'transit',
+        badge: '가오슝·타이난 자전거',
+        name: 'YouBike 2.0 (유바이크)',
+        preAuth: '이지카드 등록 필요',
+        desc: '보얼예술특구·치진섬·타이난 골목 투어 시 도보보다 훨씬 쾌적합니다. 앱에서 해외 신용카드 보증금(NT$3,000 임시승인) 또는 이지카드 번호를 연동해 QR로 대여하세요.'
+      }
+    ];
+
+    const companionQuestions = [
+      {
+        id: 'q1',
+        num: 'Q1',
+        question: '2종 소형 국제면허(A란 도장) 보유자가 있나요?',
+        context: '내일 출발이므로 보유자가 없다면 일반 스쿠터는 무면허 불법입니다.',
+        options: ['없음 → 전동 스쿠터(1인 1대) 확정', '있음 → 일반 스쿠터 + 전동 혼합']
+      },
+      {
+        id: 'q2',
+        num: 'Q2',
+        question: '둘 중 하나 트래블로그 실물 카드를 누가 가지고 있나요?',
+        context: 'TWD 충전 무료 및 ATM 무료 인출 혜택을 위해 트래블로그 카드로 인출 후 정산이 유리합니다.',
+        options: ['트래블로그 카드로 일괄 인출·정산', '각자 카드 사용 (트래블로그 우선)']
+      },
+      {
+        id: 'q3',
+        num: 'Q3',
+        question: '김해공항 트립닷컴 VIP 라운지 이용권은 2명 모두 있나요?',
+        context: '트립닷컴 무료 라운지 혜택은 회원 등급에 따라 1매 단위 QR로 발급될 수 있습니다.',
+        options: ['2명 모두 이용권/제휴카드 확인 완료', '1명만 보유 → 공항 식당/카페 이용']
+      },
+      {
+        id: 'q4',
+        num: 'Q4',
+        question: '제주항공(7C6255/7C6256) 위탁 수하물 포함 여부를 확인했나요?',
+        context: '특가 운임으로 수하물이 미포함된 경우 100ml 초과 액체류(선크림 등) 기내 반입이 불가합니다.',
+        options: ['위탁 수하물 포함 확인 완료', '기내용만 가능 → 100ml 이하 소분']
+      },
+      {
+        id: 'q5',
+        num: 'Q5',
+        question: '6일차(12/8 화)는 타이난 당일치기와 가오슝 휴식 중 어느 쪽인가요?',
+        context: '기차로 30분 거리인 타이난 미식·카페 투어를 기본 추천하며, 위 일정표와 연동됩니다.',
+        options: ['타이난 미식·카페 당일치기 GO!', '가오슝 시내 여유 휴식 선택']
+      }
+    ];
+
+    // Persistent Application State
+    let state = {
+      activeUser: null, // 'Root' or 'LA'
+      likes: {
+        Root: ['pier2', 'eluanbi', 'gangyuan', 'wenzhang', 'day_3', 'souv_sunnyhills'],
+        LA: ['pier2', 'dome', 'shennong', 'kenting_beach', 'day_3', 'souv_sunnyhills', 'souv_saintpeter']
+      },
+      checkedIds: [],
+      purchasedSouvs: [],
+      swappedDays: {}, // { dayIndex: optionObject }
+      expenses: [
+        { id: 'init1', title: '공항 교통카드(이지카드) 2장 충전', amount: 1200, currency: 'TWD', payer: 'Root', type: 'split' }
+      ],
+      exchangeRate: 43.5,
+      spotFilter: 'all',
+      guideTab: 'transport',
+      busDir: 'to_kenting',
+      atmType: 'airport',
+      transportMode: 'time',
+      licenseType: 'no_a',
+      appFilter: 'all',
+      dayFilter: 'all',
+      phraseFilter: 'all',
+      souvFilter: 'all',
+      questionAnswers: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            likes: {
+              Root: Array.isArray(parsed.likes?.Root) ? parsed.likes.Root : state.likes.Root,
+              LA: Array.isArray(parsed.likes?.LA) ? parsed.likes.LA : state.likes.LA
+            }
+          };
+        }
+      } catch (e) {
+        console.warn('State load error:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('State save error:', e);
+      }
+      updateMatchBadge();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      toast.innerText = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function copyText(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`✅ ${label || '내용'} 복사 완료!`);
+      } catch (err) {
+        showToast('⚠️ 복사에 실패했습니다.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Character Selection & Dual Like System
+    function openCharacterModal() {
+      document.getElementById('character-modal').classList.remove('hidden');
+    }
+
+    function selectCharacter(charName) {
+      state.activeUser = charName;
+      saveState();
+      document.getElementById('character-modal').classList.add('hidden');
+      updateCharacterUI();
+      showToast(`${charName === 'Root' ? '🌿 Root' : '☀️ LA'} 모드로 전환되었습니다!`);
+    }
+
+    function updateCharacterUI() {
+      const pill = document.getElementById('active-user-pill');
+      const greet = document.getElementById('hero-character-greeting');
+      const user = state.activeUser || 'Root';
+
+      if (user === 'Root') {
+        pill.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold border border-teal-600 bg-teal-700 text-white transition flex items-center gap-1.5 shadow-sm';
+        pill.innerHTML = '🌿 접속: Root <span class="opacity-80 font-normal">(전환)</span>';
+        greet.className = 'px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-bold border border-teal-300';
+        greet.innerText = '🌿 Root님 접속 중 · 탐험가 모드';
+      } else {
+        pill.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold border border-amber-600 bg-amber-600 text-white transition flex items-center gap-1.5 shadow-sm';
+        pill.innerHTML = '☀️ 접속: LA <span class="opacity-80 font-normal">(전환)</span>';
+        greet.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-bold border border-amber-300';
+        greet.innerText = '☀️ LA님 접속 중 · 감성·호캉스 모드';
+      }
+    }
+
+    function toggleLike(itemId, charName, event) {
+      if (event) event.stopPropagation();
+      const targetUser = charName || state.activeUser || 'Root';
+      const arr = state.likes[targetUser];
+      const idx = arr.indexOf(itemId);
+      if (idx > -1) {
+        arr.splice(idx, 1);
+      } else {
+        arr.push(itemId);
+        const other = targetUser === 'Root' ? 'LA' : 'Root';
+        if (state.likes[other].includes(itemId)) {
+          showToast(`🔥 만장일치 PICK! Root와 LA 모두 찜했습니다!`);
+        } else {
+          showToast(`${targetUser === 'Root' ? '🌿 Root' : '☀️ LA'} 찜 목록에 추가!`);
+        }
+      }
+      saveState();
+      renderSpots();
+      renderItinerary();
+      renderSouvenirs();
+      if (!document.getElementById('wishlist-modal').classList.contains('hidden')) {
+        renderWishlistModal();
+      }
+      if (!document.getElementById('swap-modal').classList.contains('hidden') && window._currentSwapDayIdx !== undefined) {
+        openSwapModal(window._currentSwapDayIdx);
+      }
+    }
+
+    function renderDualLikeButtons(itemId) {
+      const rootLiked = state.likes.Root.includes(itemId);
+      const laLiked = state.likes.LA.includes(itemId);
+      const bothLiked = rootLiked && laLiked;
+
+      return `
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${bothLiked ? `<span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[10px] font-extrabold shadow-sm">🔥 만장일치 PICK!</span>` : ''}
+          <button type="button" onclick="toggleLike('${itemId}', 'Root', event)" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${rootLiked ? 'bg-teal-700 text-white border-teal-700 shadow-sm' : 'bg-white text-stone-600 border-stone-300 hover:border-teal-500'}">
+            ${rootLiked ? '❤️ Root 찜' : '🤍 Root'}
+          </button>
+          <button type="button" onclick="toggleLike('${itemId}', 'LA', event)" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${laLiked ? 'bg-amber-600 text-white border-amber-600 shadow-sm' : 'bg-white text-stone-600 border-stone-300 hover:border-amber-500'}">
+            ${laLiked ? '🧡 LA 찜' : '🤍 LA'}
+          </button>
+        </div>
+      `;
+    }
+
+    function getItemLabelById(id) {
+      const spot = spotGalleryData.find(s => s.id === id);
+      if (spot) return { type: '여행지·맛집', title: spot.title, sub: spot.dayTag };
+      const souv = souvenirsData.find(s => s.id === id);
+      if (souv) return { type: '기념품·쇼핑', title: souv.name, sub: souv.where };
+      if (id.startsWith('day_')) {
+        const dIdx = parseInt(id.replace('day_', ''), 10);
+        const dayObj = daySwapOptions[dIdx];
+        if (dayObj) return { type: '일정', title: `${dayObj.dayLabel} 코스`, sub: state.swappedDays[dIdx]?.title || dayObj.defaultTitle };
+      }
+      return { type: '항목', title: id, sub: '' };
+    }
+
+    function updateMatchBadge() {
+      const rootSet = new Set(state.likes.Root);
+      const both = state.likes.LA.filter(id => rootSet.has(id));
+      const el = document.getElementById('header-match-count');
+      if (el) el.innerText = both.length;
+    }
+
+    function openWishlistModal() {
+      renderWishlistModal();
+      document.getElementById('wishlist-modal').classList.remove('hidden');
+    }
+
+    function closeWishlistModal() {
+      document.getElementById('wishlist-modal').classList.add('hidden');
+    }
+
+    function renderWishlistModal() {
+      const rootSet = new Set(state.likes.Root);
+      const laSet = new Set(state.likes.LA);
+      const bothIds = [...rootSet].filter(id => laSet.has(id));
+      const onlyRootIds = [...rootSet].filter(id => !laSet.has(id));
+      const onlyLaIds = [...laSet].filter(id => !rootSet.has(id));
+
+      const renderGroup = (title, badgeClass, ids, emptyText) => `
+        <div class="rounded-xl border border-stone-200 p-4 space-y-2.5 bg-stone-50/50">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${badgeClass}">${title} (${ids.length})</span>
+          </div>
+          ${ids.length === 0
+            ? `<p class="text-xs text-stone-500 py-2">${emptyText}</p>`
+            : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${ids.map(id => {
+                  const info = getItemLabelById(id);
+                  return `
+                    <div class="bg-white p-3 rounded-xl border border-stone-200 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <span class="text-[10px] font-bold text-teal-700">${info.type}</span>
+                        <div class="text-xs font-bold text-stone-900 truncate">${info.title}</div>
+                        <div class="text-[11px] text-stone-500 truncate">${info.sub}</div>
+                      </div>
+                      <div class="shrink-0">${renderDualLikeButtons(id)}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>`
+          }
+        </div>
+      `;
+
+      document.getElementById('wishlist-comparison-body').innerHTML =
+        renderGroup('🔥 둘 다 가고 싶은 곳 (만장일치 PICK)', 'bg-rose-600 text-white', bothIds, '아직 둘 다 찜한 곳이 없어요. 마음에 드는 스팟에 하트를 눌러보세요!') +
+        renderGroup('🌿 Root만 찜한 곳 ("나 여기 가고 싶어!")', 'bg-teal-700 text-white', onlyRootIds, 'Root만 단독으로 찜한 항목이 없습니다.') +
+        renderGroup('☀️ LA만 찜한 곳 ("나 여기 가고 싶어!")', 'bg-amber-600 text-white', onlyLaIds, 'LA만 단독으로 찜한 항목이 없습니다.');
+    }
+
+    function copySyncCode() {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify(state.likes))));
+      const code = `RLSYNC:${payload}`;
+      copyText(code, '카카오톡 공유용 찜 코드');
+    }
+
+    function importSyncCode() {
+      const input = document.getElementById('sync-code-input');
+      const raw = (input.value || '').trim();
+      if (!raw.startsWith('RLSYNC:')) {
+        showToast('⚠️ 올바른 찜 코드(RLSYNC:...)를 붙여넣어 주세요.');
+        return;
+      }
+      try {
+        const b64 = raw.replace('RLSYNC:', '');
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        if (Array.isArray(decoded.Root)) {
+          state.likes.Root = Array.from(new Set([...state.likes.Root, ...decoded.Root]));
+        }
+        if (Array.isArray(decoded.LA)) {
+          state.likes.LA = Array.from(new Set([...state.likes.LA, ...decoded.LA]));
+        }
+        saveState();
+        input.value = '';
+        renderWishlistModal();
+        renderSpots();
+        renderItinerary();
+        renderSouvenirs();
+        showToast('🎉 Root와 LA의 찜 목록이 성공적으로 합쳐졌습니다!');
+      } catch (e) {
+        showToast('⚠️ 코드 해석에 실패했습니다. 전체 코드를 다시 복사해 주세요.');
+      }
+    }
+
+    // Hotels Section
+    function renderHotels() {
+      const container = document.getElementById('hotels-cards-container');
+      container.innerHTML = hotelsData.map((h, idx) => {
+        const gMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.enAddr)}`;
+        return `
+          <div class="rounded-2xl border border-stone-200 bg-stone-50/60 p-4 sm:p-5 flex flex-col justify-between space-y-3 hover:border-teal-400 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-700 text-white text-[11px] font-bold">숙소 ${idx + 1} · ${h.dates}</span>
+                <span class="text-xs font-extrabold text-amber-700">${h.rating}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-stone-900 leading-snug">${h.name}</h3>
+              <div class="text-xs font-bold text-teal-800">🕒 ${h.checkin}</div>
+              <p class="text-xs text-stone-600 leading-relaxed">${h.note}</p>
+              <div class="p-2.5 rounded-xl bg-white border border-stone-200 space-y-1 text-[11px]">
+                <div class="font-tc font-bold text-stone-900">🚕 ${h.tcAddr}</div>
+                <div class="text-stone-500 break-words">🌐 ${h.enAddr}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <button type="button" onclick="copyText('${h.enAddr.replace(/'/g, "\\'")}', '영문 주소')" class="py-2 px-2 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-[11px] font-bold transition">
+                📋 영문 주소 복사
+              </button>
+              <button type="button" onclick="copyText('${h.tcAddr}', '택시용 중문 주소')" class="py-2 px-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-[11px] font-bold transition">
+                🚕 중문 주소 복사
+              </button>
+              <button type="button" onclick="copyText('${h.checkinInfo.replace(/'/g, "\\'")}', '체크인 전체 정보')" class="py-2 px-2 rounded-lg bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 text-[11px] font-bold transition">
+                🗓️ 체크인 정보 복사
+              </button>
+              <a href="${gMapsUrl}" target="_blank" rel="noopener noreferrer" class="text-center py-2 px-2 rounded-lg bg-stone-800 hover:bg-stone-900 text-white text-[11px] font-bold transition">
+                📍 구글 지도 열기
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Checklist
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = checklistItems.map(item => {
+        const checked = state.checkedIds.includes(item.id);
+        return `
+          <div onclick="toggleChecklist('${item.id}')" class="cursor-pointer rounded-xl border p-4 transition select-none ${checked ? 'bg-teal-50/60 border-teal-400' : 'bg-white border-stone-200 hover:border-teal-300'}">
+            <div class="flex items-start gap-3">
+              <div class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center border text-xs font-bold shrink-0 ${checked ? 'bg-teal-600 border-teal-600 text-white' : 'border-stone-300 bg-stone-50 text-transparent'}">✓</div>
+              <div class="space-y-1 flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${checked ? 'bg-teal-100 text-teal-800' : 'bg-stone-100 text-stone-600'}">${item.badge}</span>
+                  <h3 class="text-sm font-bold ${checked ? 'line-through text-stone-400' : 'text-stone-900'}">${item.title}</h3>
+                </div>
+                <p class="text-xs text-stone-600 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const pct = Math.round((state.checkedIds.length / checklistItems.length) * 100);
+      document.getElementById('checklist-percent').innerText = `${pct}% 완료 (${state.checkedIds.length}/${checklistItems.length})`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+      document.getElementById('checklist-status-text').innerText = pct === 100
+        ? '🎉 출국 준비 완료! 내일 새벽 06:40 버스만 놓치지 마세요.'
+        : '각 항목을 클릭하여 출발 전 준비 상태를 체크해 보세요.';
+    }
+
+    function toggleChecklist(id) {
+      const idx = state.checkedIds.indexOf(id);
+      if (idx > -1) state.checkedIds.splice(idx, 1);
+      else state.checkedIds.push(id);
+      saveState();
+      renderChecklist();
+    }
+
+    // Spots & Canvas Artworks
+    function drawSpotArtworks() {
+      spotGalleryData.forEach(spot => {
+        const canvas = document.getElementById(`spot-canvas-${spot.id}`);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        if (spot.sceneType === 'pier2') {
+          const sky = ctx.createLinearGradient(0, 0, 0, h);
+          sky.addColorStop(0, '#0EA5E9');
+          sky.addColorStop(1, '#BAE6FD');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#0284C7';
+          ctx.fillRect(0, h * 0.72, w, h * 0.28);
+          ctx.fillStyle = '#B45309';
+          ctx.fillRect(30, h * 0.36, 135, h * 0.36);
+          ctx.fillStyle = '#92400E';
+          ctx.beginPath(); ctx.moveTo(22, h * 0.36); ctx.lineTo(97, h * 0.2); ctx.lineTo(173, h * 0.36); ctx.fill();
+          ctx.fillStyle = '#D97706';
+          ctx.fillRect(180, h * 0.42, 130, h * 0.3);
+          ctx.fillStyle = '#78350F';
+          ctx.beginPath(); ctx.moveTo(175, h * 0.42); ctx.lineTo(245, h * 0.27); ctx.lineTo(315, h * 0.42); ctx.fill();
+          ctx.fillStyle = '#FACC15';
+          ctx.fillRect(340, h * 0.34, 34, 42);
+          ctx.fillRect(347, h * 0.22, 20, 14);
+          ctx.fillStyle = '#1E293B';
+          ctx.fillRect(344, h * 0.54, 10, 24);
+          ctx.fillRect(360, h * 0.54, 10, 24);
+        } else if (spot.sceneType === 'dome') {
+          ctx.fillStyle = '#0F172A';
+          ctx.fillRect(0, 0, w, h);
+          const cx = w / 2, cy = h * 0.46;
+          const colors = ['#38BDF8', '#F59E0B', '#10B981', '#F43F5E', '#A855F7', '#FACC15'];
+          for (let r = 140; r > 15; r -= 22) {
+            for (let i = 0; i < 12; i++) {
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.arc(cx, cy, r, (i * Math.PI) / 6, ((i + 1) * Math.PI) / 6);
+              ctx.closePath();
+              ctx.fillStyle = colors[(i + Math.floor(r / 22)) % colors.length];
+              ctx.fill();
+              ctx.strokeStyle = '#0F172A';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            }
+          }
+          ctx.fillStyle = '#FEF08A';
+          ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fill();
+        } else if (spot.sceneType === 'lotus') {
+          const sunset = ctx.createLinearGradient(0, 0, 0, h);
+          sunset.addColorStop(0, '#F97316');
+          sunset.addColorStop(0.55, '#FDE047');
+          sunset.addColorStop(1, '#0F766E');
+          ctx.fillStyle = sunset;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#115E59';
+          ctx.fillRect(0, h * 0.72, w, h * 0.28);
+          [135, 265].forEach((px, idx) => {
+            ctx.fillStyle = idx === 0 ? '#DC2626' : '#D97706';
+            ctx.fillRect(px - 22, h * 0.25, 44, h * 0.47);
+            for (let tier = 0; tier < 4; tier++) {
+              const ty = h * 0.25 + tier * 20;
+              ctx.fillStyle = '#059669';
+              ctx.beginPath(); ctx.moveTo(px - 34, ty); ctx.lineTo(px, ty - 10); ctx.lineTo(px + 34, ty); ctx.fill();
+            }
+          });
+        } else if (spot.sceneType === 'eluanbi') {
+          const sky = ctx.createLinearGradient(0, 0, 0, h);
+          sky.addColorStop(0, '#0284C7');
+          sky.addColorStop(1, '#7DD3FC');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#16A34A';
+          ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.95, w * 0.7, h * 0.35, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(w * 0.44, h * 0.24, 48, h * 0.52);
+          ctx.fillStyle = '#1E293B';
+          ctx.fillRect(w * 0.44 + 8, h * 0.16, 32, 16);
+          ctx.fillStyle = '#EF4444';
+          ctx.beginPath(); ctx.moveTo(w * 0.44 + 4, h * 0.16); ctx.lineTo(w * 0.5, h * 0.08); ctx.lineTo(w * 0.44 + 44, h * 0.16); ctx.fill();
+        } else if (spot.sceneType === 'beach') {
+          const sky = ctx.createLinearGradient(0, 0, 0, h);
+          sky.addColorStop(0, '#FB923C');
+          sky.addColorStop(0.5, '#FDE68A');
+          sky.addColorStop(1, '#0D9488');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#FEF08A';
+          ctx.beginPath(); ctx.arc(w * 0.72, h * 0.34, 24, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0F766E';
+          ctx.fillRect(0, h * 0.52, w, h * 0.24);
+          ctx.fillStyle = '#F59E0B';
+          ctx.fillRect(0, h * 0.76, w, h * 0.24);
+          ctx.fillStyle = '#57534E';
+          ctx.beginPath(); ctx.moveTo(65, h * 0.56); ctx.lineTo(95, h * 0.26); ctx.lineTo(130, h * 0.56); ctx.fill();
+        } else if (spot.sceneType === 'chihkan') {
+          ctx.fillStyle = '#FEF3C7';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#991B1B';
+          ctx.fillRect(75, h * 0.46, 250, h * 0.38);
+          ctx.fillStyle = '#B45309';
+          ctx.beginPath(); ctx.moveTo(55, h * 0.46); ctx.lineTo(200, h * 0.24); ctx.lineTo(345, h * 0.46); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(85, h * 0.3); ctx.lineTo(200, h * 0.14); ctx.lineTo(315, h * 0.3); ctx.fill();
+          ctx.fillStyle = '#15803D';
+          ctx.fillRect(0, h * 0.84, w, h * 0.16);
+        } else if (spot.sceneType === 'shennong') {
+          ctx.fillStyle = '#1C1917';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#44403C';
+          ctx.fillRect(20, h * 0.2, 95, h * 0.8);
+          ctx.fillRect(285, h * 0.2, 95, h * 0.8);
+          [140, 200, 260].forEach((lx, i) => {
+            const ly = h * 0.32 + (i % 2) * 14;
+            ctx.fillStyle = '#EF4444';
+            ctx.beginPath(); ctx.ellipse(lx, ly, 15, 20, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FACC15';
+            ctx.fillRect(lx - 7, ly - 22, 14, 4);
+            ctx.fillRect(lx - 7, ly + 18, 14, 4);
+          });
+        } else if (spot.sceneType === 'noodle' || spot.sceneType === 'beefsoup') {
+          ctx.fillStyle = spot.sceneType === 'noodle' ? '#FFFBEB' : '#FEF2F2';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#0F766E';
+          ctx.beginPath(); ctx.arc(w / 2, h * 0.56, 68, 0, Math.PI); ctx.fill();
+          ctx.fillStyle = spot.sceneType === 'noodle' ? '#D97706' : '#B91C1C';
+          ctx.beginPath(); ctx.ellipse(w / 2, h * 0.56, 68, 18, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#78350F';
+          ctx.beginPath(); ctx.ellipse(w / 2 - 14, h * 0.52, 20, 10, -0.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(w / 2 + 16, h * 0.54, 18, 9, 0.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#16A34A';
+          ctx.beginPath(); ctx.arc(w / 2, h * 0.5, 6, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = '#1E1B4B';
+          ctx.fillRect(0, 0, w, h);
+          const stallColors = ['#EF4444', '#F59E0B', '#10B981'];
+          [40, 155, 270].forEach((sx, idx) => {
+            ctx.fillStyle = stallColors[idx];
+            ctx.fillRect(sx, h * 0.34, 95, 22);
+            ctx.fillStyle = '#FEF3C7';
+            ctx.fillRect(sx + 6, h * 0.46, 83, h * 0.42);
+          });
+        }
+      });
+    }
+
+    function renderSpots() {
+      const container = document.getElementById('spots-grid-container');
+      const filtered = spotGalleryData.filter(s => {
+        if (state.spotFilter === 'all') return true;
+        if (state.spotFilter === 'alt') return s.isAlt === true;
+        return s.cat === state.spotFilter;
+      });
+
+      container.innerHTML = filtered.map(spot => {
+        const gMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.enQuery)}`;
+        const gImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(spot.enQuery)}`;
+        const igUrl = `https://www.instagram.com/explore/tags/${encodeURIComponent(spot.igTag)}/`;
+        const nBlogUrl = `https://search.naver.com/search.naver?where=view&query=${encodeURIComponent(spot.koQuery)}`;
+
+        return `
+          <article class="rounded-2xl border ${spot.isAlt ? 'border-amber-300 bg-amber-50/15' : 'border-stone-200 bg-white'} overflow-hidden flex flex-col justify-between shadow-sm hover:border-teal-400 transition">
+            <div>
+              <div class="relative h-44 w-full bg-stone-100 overflow-hidden">
+                <canvas id="spot-canvas-${spot.id}" width="400" height="190" class="w-full h-full object-cover"></canvas>
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full ${spot.isAlt ? 'bg-amber-600/95' : 'bg-stone-900/80'} text-white text-[11px] font-bold backdrop-blur-sm">
+                  ${spot.dayTag}
+                </span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/95 text-stone-900 text-xs font-bold shadow-sm border border-stone-200">
+                  구글 ★ ${spot.googleRating} <span class="text-stone-500 font-normal">(${spot.googleReviews})</span>
+                </span>
+                <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-stone-900/70 text-white text-[10px]">
+                  ${spot.subtitle}
+                </span>
+              </div>
+
+              <div class="p-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  ${renderDualLikeButtons(spot.id)}
+                </div>
+
+                <div>
+                  <h3 class="text-base font-extrabold text-stone-900 leading-snug">${spot.title}</h3>
+                  <p class="text-[11px] text-teal-700 font-semibold mt-0.5">🕒 ${spot.hours}</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/80 space-y-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">N 블로그 요약</span>
+                    <span class="text-[11px] font-semibold text-stone-700">한국인 여행자 핵심 팁</span>
+                  </div>
+                  <p class="text-xs text-stone-600 leading-relaxed">${spot.naverSummary}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-1 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+              <a href="${igUrl}" target="_blank" rel="noopener noreferrer" class="text-center py-2 px-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-[11px] font-bold transition">
+                📷 인스타 실시간
+              </a>
+              <a href="${gImgUrl}" target="_blank" rel="noopener noreferrer" class="text-center py-2 px-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-[11px] font-bold transition">
+                📸 실제 사진
+              </a>
+              <a href="${gMapsUrl}" target="_blank" rel="noopener noreferrer" class="text-center py-2 px-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold transition">
+                📍 구글 지도
+              </a>
+              <a href="${nBlogUrl}" target="_blank" rel="noopener noreferrer" class="text-center py-2 px-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold transition">
+                📝 블로그 후기
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      drawSpotArtworks();
+    }
+
+    function filterSpots(cat) {
+      state.spotFilter = cat;
+      ['all', 'kaohsiung', 'kenting', 'tainan', 'food', 'alt'].forEach(c => {
+        const btn = document.getElementById(`spot-filter-${c}`);
+        btn.className = c === cat
+          ? 'tab-active px-3 py-1.5 rounded-full border text-xs font-semibold transition'
+          : 'tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition';
+      });
+      renderSpots();
+    }
+
+    // Field Guide Tabs & Bus Switcher
+    function switchBusDir(dir) {
+      state.busDir = dir;
+      const btnTo = document.getElementById('bus-dir-to');
+      const btnFrom = document.getElementById('bus-dir-from');
+      const box = document.getElementById('bus-direction-detail');
+
+      if (dir === 'to_kenting') {
+        btnTo.className = 'px-3 py-1.5 rounded-md font-bold bg-teal-700 text-white transition';
+        btnFrom.className = 'px-3 py-1.5 rounded-md font-semibold text-stone-700 transition';
+        box.innerHTML = `
+          <div class="bg-white rounded-xl border border-teal-300 p-4 space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-teal-800">🥇 1순위: 컨딩 익스프레스 9189번 (급행)</span>
+              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">약 2시간 · 배차 30분</span>
+            </div>
+            <ul class="text-xs text-stone-700 space-y-1.5 list-disc pl-4">
+              <li><strong>탑승 위치:</strong> KMRT 레드라인 종점 <strong>고속철도 쭤잉역(HSR Zuoying) 2층 2번 출구</strong> 에스컬레이터 내려가서 바로 앞 1번 승강장</li>
+              <li><strong>운행 시간 & 배차:</strong> 첫차 08:30 ~ 막차 19:10 (주말·공휴일 기준 <strong>30분 간격</strong>, 정각·30분 출발)</li>
+              <li><strong>요금 & 예매:</strong> 편도 NT$401 / <strong>왕복 할인권 NT$600</strong> (2층 2번 출구 앞 카운터 구매 또는 이지카드 태그). 토요일 낮에는 대기 줄이 길어 좌석 번호표를 미리 받으세요.</li>
+              <li><strong>하차 정류장:</strong> <code>컨딩 아치(墾丁牌樓)</code> 또는 <code>컨딩(墾丁)</code> 하차 후 도보 2~3분(샤토 비치 리조트)</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-xl border border-stone-200 p-4 space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-stone-800">🥈 2순위: 일반 직행버스 9188번 (환승 없음)</span>
+              <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-[11px] font-bold">약 2시간 45분 · 배차 30~60분</span>
+            </div>
+            <ul class="text-xs text-stone-700 space-y-1.5 list-disc pl-4">
+              <li><strong>탑승 위치:</strong> 가오슝 메인역(高雄車站) 앞 버스 정류장</li>
+              <li><strong>운행 시간 & 배차:</strong> 첫차 06:10 ~ 막차 21:30 (약 30~60분 간격)</li>
+              <li><strong>특징:</strong> 정류장을 많이 거쳐 40~50분 더 걸리지만, 쭤잉역까지 MRT로 올라갈 필요 없이 가오슝역에서 한 번에 탑승 가능합니다(이지카드 사용 가능).</li>
+            </ul>
+          </div>
+        `;
+      } else {
+        btnFrom.className = 'px-3 py-1.5 rounded-md font-bold bg-teal-700 text-white transition';
+        btnTo.className = 'px-3 py-1.5 rounded-md font-semibold text-stone-700 transition';
+        box.innerHTML = `
+          <div class="bg-white rounded-xl border border-teal-300 p-4 space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-teal-800">🥇 1순위: 컨딩 익스프레스 9189번 → 쭤잉역</span>
+              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">약 2시간 · 배차 30분</span>
+            </div>
+            <ul class="text-xs text-stone-700 space-y-1.5 list-disc pl-4">
+              <li><strong>탑승 위치:</strong> 샤토 비치 리조트 맞은편(가오슝 방면) <code>컨딩(墾丁)</code> 또는 <code>컨딩 아치</code> 정류장</li>
+              <li><strong>운행 시간 & 배차:</strong> 첫차 08:30 ~ 막차 19:15 (평일·월요일 기준 <strong>30분 간격</strong>)</li>
+              <li><strong>숙소 이동 팁:</strong> 쭤잉역 종점 하차 후 KMRT 레드라인으로 갈아타면 <strong>가오슝 메인역(피시 호텔 앞)까지 약 12분</strong> 만에 도착합니다.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-xl border border-stone-200 p-4 space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-stone-800">🥈 2순위: 일반버스 9188번 → 가오슝역 직행</span>
+              <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-[11px] font-bold">약 2시간 45분 · 짐 많을 때 추천</span>
+            </div>
+            <ul class="text-xs text-stone-700 space-y-1.5 list-disc pl-4">
+              <li><strong>탑승 위치:</strong> 샤토 비치 리조트 맞은편 동일 정류장</li>
+              <li><strong>운행 시간 & 배차:</strong> 첫차 06:30 ~ 막차 21:00 (약 30~60분 간격)</li>
+              <li><strong>특징:</strong> 3일차 숙소인 <strong>피시 호텔 가오슝이 가오슝 메인역 도보 280m 앞</strong>에 있으므로, 짐이 무거울 때 환승 없이 바로 호텔 앞에 내릴 수 있습니다.</li>
+            </ul>
+          </div>
+        `;
+      }
+    }
+
+    function selectAtmType(type) {
+      state.atmType = type;
+      const btnAirport = document.getElementById('atm-btn-airport');
+      const btnCity = document.getElementById('atm-btn-city');
+      if (type === 'airport') {
+        btnAirport.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white transition';
+        btnCity.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-white border border-stone-300 text-stone-700 transition';
+        document.getElementById('atm-guide-content').innerHTML = `
+          <div class="font-bold text-teal-800">📍 위치: 가오슝 공항 1층 입국장 좌우 및 스타벅스 맞은편</div>
+          <ol class="list-decimal pl-4 space-y-1.5 text-stone-700">
+            <li><strong>타이베이 푸본은행</strong> 또는 <strong>메가뱅크</strong> ATM에서 언어 <code>English</code> 선택</li>
+            <li>카드 삽입 후 <code>VISA CHECK</code> 선택</li>
+            <li>6자리 비밀번호 요구 시 <strong>본인 4자리 비밀번호 + <code>00</code></strong> 입력</li>
+            <li><code>Cash Advance</code> 선택 후 인출 금액 입력</li>
+            <li><strong>100대만달러(NT$100) 지폐 혼합 옵션</strong> 선택 (야시장·노점 필수)</li>
+          </ol>
+        `;
+      } else {
+        btnCity.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white transition';
+        btnAirport.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-white border border-stone-300 text-stone-700 transition';
+        document.getElementById('atm-guide-content').innerHTML = `
+          <div class="font-bold text-teal-800">📍 위치: 대만 전역 패밀리마트 편의점 내 나무 로고 기기</div>
+          <ol class="list-decimal pl-4 space-y-1.5 text-stone-700">
+            <li><strong>국태세화은행(Cathay United Bank)</strong> ATM 이용</li>
+            <li>계좌 유형은 <code>Default Account</code> 선택</li>
+            <li>노점에서 거절당하기 쉬운 <code>NT$200</code> 지폐 포함 여부는 <strong>거절</strong></li>
+            <li class="text-rose-700 font-semibold">환전 방식 화면에서 반드시 <code>Defer Conversion</code> 선택 (<code>Immediate Conversion</code> 선택 시 약 4% 수수료 손실)</li>
+          </ol>
+        `;
+      }
+    }
+
+    function selectLicenseType(type) {
+      state.licenseType = type;
+      const btnNoA = document.getElementById('lic-btn-no_a');
+      const btnHasA = document.getElementById('lic-btn-has_a');
+      const box = document.getElementById('license-guide-box');
+      if (type === 'no_a') {
+        btnNoA.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white transition';
+        btnHasA.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-white border border-stone-300 text-stone-700 transition';
+        box.innerHTML = `
+          <div class="font-bold text-amber-800 mb-1">⚡ 면허 불필요 '전동 스쿠터(전기바이크)' 대여 필수</div>
+          <p>한국 일반 승용차 면허(국제면허증 B란 도장)나 영문운전면허증으로는 가솔린 스쿠터를 탈 수 없으며 적발 시 무면허입니다. 컨딩 야시장 끝자락·메인 거리에서 <strong>전동 스쿠터(09:00~19:00 기준 1대 약 NT$600~800)</strong>를 빌리세요.</p>
+          <p class="mt-2 text-xs text-stone-600">💡 <strong>실전 팁:</strong> 12월 컨딩은 맞바람이 강해 배터리 소모가 빠르므로 <strong>1인 1대</strong> 대여를 권장하며, 무료 배터리 교체·긴급출동 시간(업무 외 NT$250 추가 여부), 헬멧 턱끈, 기존 흠집 사진을 꼭 확인하세요.</p>
+        `;
+      } else {
+        btnHasA.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white transition';
+        btnNoA.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-white border border-stone-300 text-stone-700 transition';
+        box.innerHTML = `
+          <div class="font-bold text-teal-800 mb-1">✅ 일반 가솔린 스쿠터 합법 대여 가능</div>
+          <p>한국 2종 소형 면허 기반 국제운전면허증(<code>A</code>란 이륜자동차 도장)과 여권 원본을 지참하면 일반 스쿠터 대여가 가능합니다(입국 후 30일 유효).</p>
+        `;
+      }
+    }
+
+    function switchGuideTab(tab) {
+      state.guideTab = tab;
+      ['transport', 'finance', 'kenting'].forEach(t => {
+        const btn = document.getElementById(`guide-tab-${t}`);
+        const panel = document.getElementById(`guide-panel-${t}`);
+        if (t === tab) {
+          btn.className = 'tab-active px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'tab-inactive px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    // Charts
+    let transportChartInstance = null;
+    let weatherChartInstance = null;
+
+    function wrapLabel(label) {
+      if (label.length <= 16) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= 16) current = (current + ' ' + w).trim();
+        else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const transportData = {
+      labels: [
+        '공항→이팅호텔 (KMRT)',
+        '가오슝→타이난 (TRA 자강호)',
+        '가오슝→타이난 (구간열차)',
+        '쭤잉→컨딩 (익스프레스 9189)',
+        '가오슝역→컨딩 (일반 9188)'
+      ].map(wrapLabel),
+      time: [15, 30, 65, 130, 165],
+      cost: [30, 106, 68, 401, 350]
+    };
+
+    function initCharts() {
+      const ctxT = document.getElementById('transportChart').getContext('2d');
+      transportChartInstance = new Chart(ctxT, {
+        type: 'bar',
+        data: {
+          labels: transportData.labels,
+          datasets: [{
+            label: '평균 소요 시간 (분)',
+            data: transportData.time,
+            backgroundColor: ['#0F766E', '#D97706', '#F59E0B', '#0D9488', '#78716C'],
+            borderRadius: 6,
+            maxBarThickness: 38
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => Array.isArray(items[0].label) ? items[0].label.join(' ') : items[0].label,
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}${state.transportMode === 'time' ? '분' : ' NT$'}`
+              }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#E7E5E4' }, ticks: { font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      const ctxW = document.getElementById('weatherChart').getContext('2d');
+      weatherChartInstance = new Chart(ctxW, {
+        type: 'bar',
+        data: {
+          labels: ['가오슝 (12월 평균)', '컨딩 (12월 상순)'].map(wrapLabel),
+          datasets: [
+            { label: '평균 최고기온 (°C)', data: [25.0, 22.9], backgroundColor: '#D97706', borderRadius: 6, maxBarThickness: 36 },
+            { label: '평균 최저기온 (°C)', data: [18.0, 21.4], backgroundColor: '#0F766E', borderRadius: 6, maxBarThickness: 36 },
+            { label: '평균 해수온도 (°C)', data: [24.0, 25.3], backgroundColor: '#0284C7', borderRadius: 6, maxBarThickness: 36 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            y: { min: 10, max: 30, grid: { color: '#E7E5E4' }, ticks: { font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 12, weight: 'bold' } } }
+          }
+        }
+      });
+    }
+
+    function updateTransportChart(mode) {
+      state.transportMode = mode;
+      const btnTime = document.getElementById('chart-mode-time');
+      const btnCost = document.getElementById('chart-mode-cost');
+      if (mode === 'time') {
+        btnTime.className = 'px-2.5 py-1 rounded-md font-semibold bg-teal-700 text-white';
+        btnCost.className = 'px-2.5 py-1 rounded-md font-semibold text-stone-600';
+        transportChartInstance.data.datasets[0].label = '평균 소요 시간 (분)';
+        transportChartInstance.data.datasets[0].data = transportData.time;
+      } else {
+        btnCost.className = 'px-2.5 py-1 rounded-md font-semibold bg-teal-700 text-white';
+        btnTime.className = 'px-2.5 py-1 rounded-md font-semibold text-stone-600';
+        transportChartInstance.data.datasets[0].label = '편도 기준 요금 (NT$)';
+        transportChartInstance.data.datasets[0].data = transportData.cost;
+      }
+      transportChartInstance.update();
+    }
+
+    // Essential Apps
+    function renderApps() {
+      const container = document.getElementById('apps-container');
+      const filtered = essentialApps.filter(a => state.appFilter === 'all' || a.cat === state.appFilter);
+      container.innerHTML = filtered.map(app => `
+        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 flex flex-col justify-between space-y-2.5 hover:border-teal-400 transition">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">${app.badge}</span>
+              <span class="text-[11px] font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">${app.preAuth}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-stone-900">${app.name}</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">${app.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterApps(cat) {
+      state.appFilter = cat;
+      ['all', 'transit', 'util'].forEach(c => {
+        const btn = document.getElementById(`app-filter-${c}`);
+        btn.className = c === cat
+          ? 'tab-active px-3 py-1.5 rounded-full border text-xs font-semibold transition'
+          : 'tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition';
+      });
+      renderApps();
+    }
+
+    // 6-Night 7-Day Itinerary + Place Swapper
+    const baseItineraryMeta = [
+      { day: '1일차', date: '12/3 (목)', part: 'part1', hotel: '이팅 호텔 (구글 ★4.1 · 체크인 15:00~)' },
+      { day: '2일차', date: '12/4 (금)', part: 'part1', hotel: '이팅 호텔 (연박)' },
+      { day: '3일차', date: '12/5 (토)', part: 'part2', hotel: '이팅(12:00 아웃) → 샤토 비치 리조트 켄팅(구글 ★4.3)' },
+      { day: '4일차', date: '12/6 (일)', part: 'part2', hotel: '샤토 비치 리조트 켄팅 (연박)' },
+      { day: '5일차', date: '12/7 (월)', part: 'part2', hotel: '샤토(11:00 아웃) → 피시 호텔 가오슝(구글 ★4.2)' },
+      { day: '6일차', date: '12/8 (화)', part: 'part3', hotel: '피시 호텔 가오슝 (연박)' },
+      { day: '7일차', date: '12/9 (수)', part: 'part3', hotel: '피시 호텔(11:00 아웃, 짐 보관) → 귀국' }
+    ];
+
+    function setDay6Mode(mode) {
+      const btnT = document.getElementById('day6-btn-tainan');
+      const btnK = document.getElementById('day6-btn-kaohsiung');
+      if (mode === 'tainan') {
+        btnT.className = 'px-3 py-1.5 rounded-md font-bold bg-amber-600 text-white transition';
+        btnK.className = 'px-3 py-1.5 rounded-md font-semibold text-stone-700 transition';
+        delete state.swappedDays[5];
+      } else {
+        btnK.className = 'px-3 py-1.5 rounded-md font-bold bg-teal-700 text-white transition';
+        btnT.className = 'px-3 py-1.5 rounded-md font-semibold text-stone-700 transition';
+        state.swappedDays[5] = daySwapOptions[5].options[2];
+      }
+      saveState();
+      renderItinerary();
+    }
+
+    function openSwapModal(dayIdx) {
+      window._currentSwapDayIdx = dayIdx;
+      const swapGroup = daySwapOptions[dayIdx];
+      const currentSelected = state.swappedDays[dayIdx] || swapGroup.options[0];
+
+      document.getElementById('swap-modal-day-badge').innerText = swapGroup.dayLabel;
+      document.getElementById('swap-modal-title').innerText = `🔄 ${swapGroup.dayLabel} 장소 · 코스 바꾸기`;
+
+      document.getElementById('swap-modal-body').innerHTML = swapGroup.options.map((opt, idx) => {
+        const isCurrent = currentSelected.id === opt.id;
+        return `
+          <div class="rounded-2xl border-2 p-4 space-y-2.5 transition ${isCurrent ? 'border-teal-600 bg-teal-50/40' : 'border-stone-200 bg-white hover:border-amber-400'}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${idx === 0 ? 'bg-stone-800 text-white' : 'bg-amber-100 text-amber-900'}">${opt.tag}</span>
+                ${isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-teal-700 text-white text-[11px] font-bold">✓ 현재 적용 중</span>' : ''}
+              </div>
+              ${renderDualLikeButtons(opt.id)}
+            </div>
+            <h4 class="text-sm sm:text-base font-extrabold text-stone-900">${opt.title}</h4>
+            <p class="text-xs text-stone-700 leading-relaxed"><strong>🗺️ 동선:</strong> ${opt.route}</p>
+            <p class="text-xs text-stone-700 leading-relaxed"><strong>🍜 먹거리:</strong> ${opt.food}</p>
+            <p class="text-[11px] text-stone-500">💡 ${opt.tip}</p>
+            <div class="pt-1 flex justify-end">
+              <button type="button" onclick="applyDaySwap(${dayIdx}, '${opt.id}')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${isCurrent ? 'bg-teal-700 text-white' : 'bg-amber-600 hover:bg-amber-700 text-white'}">
+                ${isCurrent ? '✓ 선택된 코스입니다' : '🔄 이 코스로 일정 교체하기'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('swap-modal').classList.remove('hidden');
+    }
+
+    function closeSwapModal() {
+      document.getElementById('swap-modal').classList.add('hidden');
+    }
+
+    function applyDaySwap(dayIdx, optionId) {
+      const swapGroup = daySwapOptions[dayIdx];
+      const chosen = swapGroup.options.find(o => o.id === optionId);
+      if (!chosen) return;
+      if (optionId === swapGroup.options[0].id) {
+        delete state.swappedDays[dayIdx];
+      } else {
+        state.swappedDays[dayIdx] = chosen;
+      }
+      saveState();
+      renderItinerary();
+      closeSwapModal();
+      showToast(`🔄 ${swapGroup.dayLabel} 일정이 변경되었습니다!`);
+    }
+
+    function restoreAllSwaps() {
+      state.swappedDays = {};
+      saveState();
+      renderItinerary();
+      showToast('↺ 모든 일정이 기본 추천 코스로 복원되었습니다.');
+    }
+
+    function filterDays(part) {
+      state.dayFilter = part;
+      ['all', 'part1', 'part2', 'part3'].forEach(p => {
+        const btn = document.getElementById(`filter-${p}`);
+        btn.className = p === part
+          ? 'tab-active px-3.5 py-1.5 rounded-full border text-xs font-semibold transition'
+          : 'tab-inactive px-3.5 py-1.5 rounded-full border text-xs font-semibold transition';
+      });
+      renderItinerary();
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-cards-container');
+      const hasAnySwap = Object.keys(state.swappedDays).length > 0;
+      const restoreBtn = document.getElementById('restore-all-swaps-btn');
+      if (hasAnySwap) restoreBtn.classList.remove('hidden');
+      else restoreBtn.classList.add('hidden');
+
+      container.innerHTML = baseItineraryMeta.map((meta, idx) => {
+        if (state.dayFilter !== 'all' && meta.part !== state.dayFilter) return '';
+        const swapped = state.swappedDays[idx];
+        const activePlan = swapped || daySwapOptions[idx].options[0];
+        const dayLikeId = `day_${idx}`;
+
+        return `
+          <article class="rounded-2xl border ${swapped ? 'border-amber-400 bg-amber-50/25' : 'border-stone-200 bg-stone-50/40'} p-4 sm:p-5 space-y-3 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/80 pb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-teal-700 text-white text-xs font-bold">${meta.day} · ${meta.date}</span>
+                ${swapped ? `<span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[11px] font-bold">🔄 장소 교체됨 (${swapped.tag})</span>` : ''}
+                <h3 class="text-base sm:text-lg font-extrabold text-stone-900">${activePlan.title}</h3>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                ${renderDualLikeButtons(dayLikeId)}
+                <button type="button" onclick="openSwapModal(${idx})" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold transition">
+                  🔄 장소/코스 바꾸기
+                </button>
+              </div>
+            </div>
+
+            <div class="text-xs font-medium text-stone-600">🏨 <strong>숙소 동선:</strong> ${meta.hotel}</div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-white p-3.5 rounded-xl border border-stone-200/80 space-y-1">
+                <div class="font-bold text-teal-800 text-xs">🗺️ 추천 이동 동선</div>
+                <p class="text-stone-700 leading-relaxed">${activePlan.route}</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-stone-200/80 space-y-1">
+                <div class="font-bold text-amber-800 text-xs">🍜 음식 · 카페 · 야시장 포인트</div>
+                <p class="text-stone-700 leading-relaxed">${activePlan.food}</p>
+              </div>
+            </div>
+
+            <div class="text-xs text-stone-600 bg-white/85 px-3.5 py-2 rounded-lg border border-stone-200/60">
+              <span class="font-bold text-stone-800">💡 블로그 후기 & 현장 팁:</span> ${activePlan.tip}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Essential Mandarin Phrases
+    function renderPhrases() {
+      const container = document.getElementById('phrases-container');
+      const filtered = phrasesData.filter(p => state.phraseFilter === 'all' || p.cat === state.phraseFilter);
+
+      container.innerHTML = filtered.map(p => `
+        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 flex flex-col justify-between gap-2.5 hover:border-teal-400 transition">
+          <div class="space-y-1">
+            <div class="text-xs font-bold text-teal-800">${p.ko}</div>
+            <div class="font-tc text-xl sm:text-2xl font-bold text-stone-900 tracking-wide">${p.tc}</div>
+            <div class="text-xs text-stone-500 font-medium">🗣️ ${p.pron}</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" onclick="speakTaiwanMandarin('${p.tc.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold transition">
+              🔊 발음 듣기
+            </button>
+            <button type="button" onclick="openPhraseModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[11px] font-bold transition">
+              📱 큰 화면 보여주기
+            </button>
+            <button type="button" onclick="copyText('${p.tc.replace(/'/g, "\\'")}', '중국어 회화')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 text-[11px] font-bold transition">
+              📋 복사
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterPhrases(cat) {
+      state.phraseFilter = cat;
+      ['all', 'food', 'transit', 'scooter', 'shop'].forEach(c => {
+        const btn = document.getElementById(`phrase-filter-${c}`);
+        btn.className = c === cat
+          ? 'tab-active px-3 py-1.5 rounded-full border text-xs font-semibold transition'
+          : 'tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition';
+      });
+      renderPhrases();
+    }
+
+    function speakTaiwanMandarin(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️ 이 브라우저에서는 음성 합성을 지원하지 않습니다.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-TW';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function openPhraseModal(id) {
+      const p = phrasesData.find(item => item.id === id);
+      if (!p) return;
+      const catNames = { food: '🍜 식당·야시장', transit: '🚕 교통·택시', scooter: '🛵 스쿠터·숙소', shop: '🛍️ 쇼핑·결제' };
+      document.getElementById('phrase-modal-cat').innerText = catNames[p.cat] || '대만 여행 회화';
+      document.getElementById('phrase-modal-ko').innerText = p.ko;
+      document.getElementById('phrase-modal-tc').innerText = p.tc;
+      document.getElementById('phrase-modal-pron').innerText = p.pron;
+      document.getElementById('phrase-modal-speak-btn').onclick = () => speakTaiwanMandarin(p.tc);
+      document.getElementById('phrase-fullscreen-modal').classList.remove('hidden');
+    }
+
+    function closePhraseModal() {
+      document.getElementById('phrase-fullscreen-modal').classList.add('hidden');
+    }
+
+    // Budget & 1/N Settlement Calculator
+    function updateExchangeRate(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num > 0) {
+        state.exchangeRate = num;
+        saveState();
+        convertCurrency('twd');
+        renderExpenses();
+      }
+    }
+
+    function convertCurrency(source) {
+      const twdEl = document.getElementById('conv-twd');
+      const krwEl = document.getElementById('conv-krw');
+      const rate = state.exchangeRate || 43.5;
+
+      if (source === 'twd') {
+        const twd = parseFloat(twdEl.value);
+        krwEl.value = isNaN(twd) ? '' : Math.round(twd * rate);
+      } else {
+        const krw = parseFloat(krwEl.value);
+        twdEl.value = isNaN(krw) ? '' : (krw / rate).toFixed(1);
+      }
+    }
+
+    function setQuickTwd(addAmount) {
+      const twdEl = document.getElementById('conv-twd');
+      const cur = parseFloat(twdEl.value) || 0;
+      twdEl.value = cur + addAmount;
+      convertCurrency('twd');
+    }
+
+    function resetQuickTwd() {
+      document.getElementById('conv-twd').value = '';
+      document.getElementById('conv-krw').value = '';
+    }
+
+    function handleAddExpense(e) {
+      e.preventDefault();
+      const title = document.getElementById('exp-title').value.trim();
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+      const currency = document.getElementById('exp-currency').value;
+      const payer = document.getElementById('exp-payer').value;
+      const type = document.getElementById('exp-type').value;
+
+      if (!title || isNaN(amount) || amount <= 0) return;
+
+      state.expenses.unshift({
+        id: 'exp_' + Date.now(),
+        title,
+        amount,
+        currency,
+        payer,
+        type
+      });
+      saveState();
+      document.getElementById('exp-title').value = '';
+      document.getElementById('exp-amount').value = '';
+      renderExpenses();
+      showToast('💰 지출 내역이 추가되었습니다.');
+    }
+
+    function quickAddExpense(title, amount, currency, payer, type) {
+      state.expenses.unshift({
+        id: 'exp_' + Date.now(),
+        title,
+        amount,
+        currency,
+        payer,
+        type
+      });
+      saveState();
+      renderExpenses();
+      showToast(`💰 '${title}' 항목 추가 완료!`);
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter(e => e.id !== id);
+      saveState();
+      renderExpenses();
+    }
+
+    function clearAllExpenses() {
+      state.expenses = [];
+      saveState();
+      renderExpenses();
+      showToast('가계부 내역을 모두 비웠습니다.');
+    }
+
+    function renderExpenses() {
+      const rate = state.exchangeRate || 43.5;
+      let totalTwd = 0;
+      let rootPaidSharedTwd = 0;
+      let laPaidSharedTwd = 0;
+      let sharedTotalTwd = 0;
+
+      state.expenses.forEach(exp => {
+        const amtTwd = exp.currency === 'TWD' ? exp.amount : exp.amount / rate;
+        totalTwd += amtTwd;
+        if (exp.type === 'split') {
+          sharedTotalTwd += amtTwd;
+          if (exp.payer === 'Root') rootPaidSharedTwd += amtTwd;
+          else laPaidSharedTwd += amtTwd;
+        }
+      });
+
+      const fairShareTwd = sharedTotalTwd / 2;
+      const diffTwd = rootPaidSharedTwd - fairShareTwd;
+      let settlementText = '현재 공동 지출 차액이 없습니다 (정산 완료 상태).';
+      if (Math.abs(diffTwd) >= 1) {
+        const absTwd = Math.round(Math.abs(diffTwd));
+        const absKrw = Math.round(absTwd * rate).toLocaleString();
+        if (diffTwd > 0) {
+          settlementText = `☀️ LA가 🌿 Root에게 NT$ ${absTwd.toLocaleString()} (약 ${absKrw}원) 송금하면 1/N 정산 완료!`;
+        } else {
+          settlementText = `🌿 Root가 ☀️ LA에게 NT$ ${absTwd.toLocaleString()} (약 ${absKrw}원) 송금하면 1/N 정산 완료!`;
+        }
+      }
+
+      document.getElementById('settlement-summary-box').innerHTML = `
+        <div class="grid grid-cols-3 gap-2 text-center border-b border-stone-200 pb-2.5 text-xs">
+          <div>
+            <div class="text-stone-500">총 여행 지출</div>
+            <div class="font-extrabold text-stone-900">NT$ ${Math.round(totalTwd).toLocaleString()}</div>
+            <div class="text-[10px] text-stone-500">약 ${Math.round(totalTwd * rate).toLocaleString()}원</div>
+          </div>
+          <div>
+            <div class="text-teal-700 font-semibold">🌿 Root 공동결제</div>
+            <div class="font-extrabold text-teal-800">NT$ ${Math.round(rootPaidSharedTwd).toLocaleString()}</div>
+          </div>
+          <div>
+            <div class="text-amber-700 font-semibold">☀️ LA 공동결제</div>
+            <div class="font-extrabold text-amber-800">NT$ ${Math.round(laPaidSharedTwd).toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-center text-teal-950 bg-teal-50 py-2 px-3 rounded-lg">
+          ${settlementText}
+        </div>
+      `;
+
+      const listEl = document.getElementById('expense-list-container');
+      if (state.expenses.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-stone-400 text-center py-4">등록된 지출 내역이 없습니다. 위 폼이나 빠른 버튼으로 추가해 보세요.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.expenses.map(exp => {
+        const amtTwd = exp.currency === 'TWD' ? exp.amount : exp.amount / rate;
+        const amtKrw = exp.currency === 'KRW' ? exp.amount : exp.amount * rate;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-stone-200 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${exp.payer === 'Root' ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-900'}">
+                ${exp.payer === 'Root' ? '🌿 Root' : '☀️ LA'}
+              </span>
+              <span class="font-bold text-stone-800 truncate">${exp.title}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 shrink-0">${exp.type === 'split' ? '1/N' : '개인'}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="text-right">
+                <div class="font-extrabold text-stone-900">NT$ ${Math.round(amtTwd).toLocaleString()}</div>
+                <div class="text-[10px] text-stone-400">${Math.round(amtKrw).toLocaleString()}원</div>
+              </div>
+              <button type="button" onclick="deleteExpense('${exp.id}')" class="text-stone-400 hover:text-rose-600 font-bold px-1">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Souvenirs & Shopping List
+    function renderSouvenirs() {
+      const container = document.getElementById('souvenirs-container');
+      const filtered = souvenirsData.filter(s => state.souvFilter === 'all' || s.cat === state.souvFilter);
+
+      container.innerHTML = filtered.map(s => {
+        const purchased = state.purchasedSouvs.includes(s.id);
+        return `
+          <div class="rounded-2xl border p-4 flex flex-col justify-between space-y-3 transition ${purchased ? 'bg-stone-100/80 border-stone-300 opacity-80' : 'bg-stone-50/40 border-stone-200 hover:border-teal-400'}">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-bold">${s.badge}</span>
+                ${renderDualLikeButtons(s.id)}
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold ${purchased ? 'line-through text-stone-500' : 'text-stone-900'}">${s.name}</h3>
+              <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                <span class="text-teal-800">💵 ${s.price}</span>
+                <span class="text-stone-600">📍 ${s.where}</span>
+              </div>
+              <p class="text-xs text-stone-600 leading-relaxed">${s.desc}</p>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between gap-2 border-t border-stone-200/70">
+              <button type="button" onclick="togglePurchasedSouv('${s.id}')" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border transition ${purchased ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-stone-700 border-stone-300 hover:border-teal-500'}">
+                ${purchased ? '✅ 쇼핑 카트 담기 완료' : '🛒 구매 완료 체크'}
+              </button>
+              <button type="button" onclick="copyText('${s.name.replace(/'/g, "\\'")}', '상품명')" class="py-1.5 px-2.5 rounded-lg bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 text-xs font-bold transition">
+                📋 복사
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterSouvenirs(cat) {
+      state.souvFilter = cat;
+      ['all', 'snack', 'tea', 'mart'].forEach(c => {
+        const btn = document.getElementById(`souv-filter-${c}`);
+        btn.className = c === cat
+          ? 'tab-active px-3 py-1.5 rounded-full border text-xs font-semibold transition'
+          : 'tab-inactive px-3 py-1.5 rounded-full border text-xs font-semibold transition';
+      });
+      renderSouvenirs();
+    }
+
+    function togglePurchasedSouv(id) {
+      const idx = state.purchasedSouvs.indexOf(id);
+      if (idx > -1) state.purchasedSouvs.splice(idx, 1);
+      else state.purchasedSouvs.push(id);
+      saveState();
+      renderSouvenirs();
+    }
+
+    // Companion 5 Questions
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = companionQuestions.map(q => {
+        const selected = state.questionAnswers[q.id];
+        return `
+          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-stone-800 text-white text-xs font-bold">${q.num}</span>
+              <h3 class="text-sm font-bold text-stone-900">${q.question}</h3>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">${q.context}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${q.options.map((opt, idx) => {
+                const isSel = selected === idx;
+                return `<button type="button" onclick="answerQuestion('${q.id}', ${idx})" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${isSel ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-stone-700 border-stone-300 hover:border-teal-500'}">${isSel ? '✓ ' : ''}${opt}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuestion(qId, idx) {
+      state.questionAnswers[qId] = idx;
+      if (qId === 'q5') {
+        setDay6Mode(idx === 0 ? 'tainan' : 'kaohsiung');
+      }
+      saveState();
+      renderQuestions();
+    }
+
+    function resetAllAppData() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      document.getElementById('exchange-rate-input').value = state.exchangeRate || 43.5;
+
+      if (!state.activeUser) {
+        openCharacterModal();
+      } else {
+        updateCharacterUI();
+      }
+
+      updateMatchBadge();
+      renderHotels();
+      renderChecklist();
+      renderSpots();
+      switchBusDir('to_kenting');
+      selectAtmType('airport');
+      selectLicenseType('no_a');
+      renderApps();
+      renderItinerary();
+      renderPhrases();
+      renderExpenses();
+      renderSouvenirs();
+      renderQuestions();
+      initCharts();
+    });
+  </script>
+</body>
+</html>
